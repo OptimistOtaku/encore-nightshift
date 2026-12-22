@@ -113,3 +113,14 @@ For the runtime readback, export SONAR_PROJECT with the matching project key and
 ## Scope
 
 The sample adapter assumes a stable queue job ID across redelivery, a shared namespace, SQLite transactions and one issuer. Host power failures, concurrent distributed issuers, historical ticket cleanup, and arbitrary third-party repositories are outside the current test contract. The checks are scoped evidence, not a production guarantee.
+
+## Run without a chat session
+
+Use an always-on Linux host with Node 24, npm, Git, curl, zip, tmux, Tirion CLI and the local model described above. Keep the host awake with several GB of free disk. From the extracted project folder set the model path and launch a detached session.
+
+```sh
+export ENCORE_MODEL=/absolute/path/to/qwen3-0.6b-q8_0.gguf
+tmux new-session -d -s encore 'bash six-hours.sh > six-hours.log 2>&1'
+```
+
+Read `cat six-hours.log` for the status path and eventual archive. The launcher requires a single interval, checks six hours between agent events and verifies the individual batches. It archives selected evidence under runs. Keep private CLI state out of the submission. A system reboot or shutdown still ends the run.
