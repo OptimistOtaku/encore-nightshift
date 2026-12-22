@@ -43,7 +43,7 @@ export function plan(seed, patched = false) {
         })
   return cases
 }
-function runWorker(file, release, stop, slot = 0) {
+export function runWorker(file, release, stop, slot = 0) {
   const child = spawnSync(
     process.execPath,
     [worker, file, JSON.stringify(policy(release)), stop, String(slot)],
@@ -58,7 +58,7 @@ function runWorker(file, release, stop, slot = 0) {
     throw Error(child.stderr || 'Unexpected worker exit')
   return { pid: child.pid, exit: child.signal ?? child.status }
 }
-function prepare(db, { seed, count, depth = 0 }) {
+export function prepare(db, { seed, count, depth = 0 }) {
   db.exec(`CREATE TABLE jobs(job TEXT PRIMARY KEY, purchase TEXT, fan TEXT, ack INTEGER DEFAULT 0);
     CREATE TABLE aliases(alias TEXT PRIMARY KEY, serial INTEGER);
     CREATE TABLE tickets(serial INTEGER PRIMARY KEY, key TEXT UNIQUE, purchase TEXT, fan TEXT)`)

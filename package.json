@@ -15,6 +15,7 @@
     "coverage": "mkdir -p coverage && node --experimental-test-coverage --test --test-reporter=lcov --test-reporter-destination=coverage/lcov.info test/*.test.js",
     "night": "node night.js",
     "package": "node brand/package.js",
+    "retire": "node retire.js",
     "replay": "node replay.js"
   },
   "dependencies": {

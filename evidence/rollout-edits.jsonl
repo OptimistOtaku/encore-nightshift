@@ -1,0 +1,4 @@
+{"call_id": "rollout2", "tool_name": "apply_patch", "status": "Stale"}
+{"call_id": "retry-rollout", "tool_name": "apply_patch", "status": "Success"}
+{"call_id": "rollout5", "tool_name": "apply_patch", "status": "Success"}
+{"call_id": "rollout6", "tool_name": "apply_patch", "status": "Success"}

@@ -1,0 +1,21 @@
+<section id="third" class="night" aria-labelledby="third-title">
+<div class="shell">
+  <div class="row spread"><div class="eyebrow"><img src="PIP_ASSET" alt="" width="33" height="33">Pip’s crash lab &nbsp; / &nbsp; Recorded replay</div><span id="omegaLabel"></span></div>
+  <h2 id="third-title">What if the fix <em>crashes too?</em></h2>
+  <p class="third-deck">One worker writes a ticket and dies. Its replacement knows both IDs. Choose when it stops, then see what happens when the next worker knows only one.</p>
+  <div class="third-controls">
+    <div class="third-switch" role="group" aria-label="When to stop the replacement">
+      <button data-stop="received" aria-pressed="true">Before linking</button>
+      <button data-stop="issued" aria-pressed="false">After linking</button>
+      <button data-stop="acked" aria-pressed="false">After ack</button>
+    </div>
+    <select id="thirdDirection" aria-label="Direction"><option value="A">Purchase → Job</option><option value="B">Job → Purchase</option></select>
+    <select id="thirdCount" aria-label="Orders by this fan"><option value="1">One order</option><option value="2">Two orders</option></select>
+    <button id="thirdPlay">▶ &nbsp; Replay both</button>
+  </div>
+  <div id="relay" aria-label="Worker sequence"></div>
+  <div id="comparison" aria-live="polite"></div>
+  <div class="third-more"><p id="thirdNote"></p><button id="thirdExport">Export both traces ↓</button></div>
+  <details id="thirdDetails"><summary>Inspect process IDs and timestamps</summary><div id="thirdLog"></div></details>
+  <div class="third-foot">Repeat locally &nbsp; <strong>npm run retire</strong> &nbsp; / &nbsp; Two directions · Three crash points · Two order counts</div>
+</div></section>

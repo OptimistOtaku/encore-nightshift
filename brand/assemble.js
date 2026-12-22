@@ -11,10 +11,10 @@ export function assemble(report, data, showcase = false) {
   }
   if (showcase) assets.NIGHT_ASSET = uri('image/svg+xml', 'night.svg')
   const parts = {
-    '/*STYLE*/': read('style.css'),
-    '<!--WELCOME-->': showcase ? read('welcome.html') : '',
+    '/*STYLE*/': read('style.css') + (showcase ? read('third.css') : ''),
+    '<!--WELCOME-->': showcase ? read('welcome.html') + read('third.html') : '',
     '<!--START-->': showcase ? read('start.html') : '',
-    '/*STORY*/': showcase ? read('story.js') : '',
+    '/*STORY*/': showcase ? read('story.js') + '\n' + read('third.js') : '',
     PAGE_TITLE: showcase
       ? 'Encore · Sleep on it. Wake up to proof.'
       : 'Encore · Pip’s morning report',

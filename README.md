@@ -34,6 +34,12 @@ The included audit is a short, controlled sample from revision `2ab56ef`. It is 
 
 The film uses the archived local ticketing sample. Its build shots come from [Tirion edit records](evidence/tirion-edits.jsonl). A separate deterministic restart challenge has [timestamped standard output](evidence/short-recovery/stdout.jsonl) and [a recovery result](evidence/short-recovery/restart-proof.json). This second run completed 32 cases without the AI repair steps.
 
+## What if the fix crashes too?
+
+Open [Crash lab](index.html#third) and compare both directions, all three interruption points and one or two orders. The original 40 checks test pairs of releases. This [separate Omega rehearsal](evidence/retirement.json) takes the recorded Tirion revision and adds a third worker. If the worker linking the two IDs dies before writing the link, switching immediately can duplicate the ticket. Immediate retirement failed 4 of 12 cases. Checking pending aliases and letting the two-ID worker drain affected queues passed 12 of 12. This separate experiment was added after the recorded demo.
+
+Run `npm run retire` to repeat the 24 experiments in temporary databases. To check a consistent, offline copy of an Encore issuer database without modifying it, run `node retire.js --database snapshot.db --target B`. Choose A for the opposite direction. CONTINUE means no pending alias conflict was detected in the snapshot. DRAIN means keep both keys active until the queue is clear. STOP requires manual reconciliation. Both blocking states exit with code 2. This is a snapshot check for the included schema. Pause new writes and recheck before any change.
+
 ## The product kit
 
 The editable [identity and voice guide](brand/VOICE.md) includes launch copy, artwork usage and the palette. Run `npm run package` to rebuild the interactive page from the archived audit. The four story links refer to this particular run. Use `npm run report -- <run-name>` for a standalone morning report from another completed audit. The same visual identity and copyable handoff appear in every new report.
@@ -100,8 +106,8 @@ For the runtime readback, export SONAR_PROJECT with the matching project key and
 
 ## Tools
 
-- Primary coding tool — Tirion CLI 0.6.0.998
-- Additional AI coding tool — OpenAI Codex
+- Primary coding tool — Tirion CLI 0.6.0.998 (build mode, interactive model provider)
+- Additional AI coding tool and interactive build model — OpenAI Codex
 - Runtime — Omega 1.9.0, Tirion CLI, Qwen3-0.6B and node-llama-cpp
 
 ## Scope

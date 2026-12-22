@@ -1,0 +1,2066 @@
+{
+  "source": "judge-1797913623583",
+  "session": "sess_9144ee12ef6990df",
+  "policies": {
+    "A": {
+      "key": [
+        "purchase"
+      ],
+      "prefix": "ticket/"
+    },
+    "B": {
+      "key": [
+        "job"
+      ],
+      "prefix": "ticket/"
+    },
+    "R": {
+      "key": [
+        "purchase",
+        "job"
+      ],
+      "prefix": "ticket/"
+    }
+  },
+  "started": "2026-12-22T14:47:53.837Z",
+  "checkpoints": [
+    {
+      "at": "2026-12-22T14:47:53.873Z",
+      "workflow": "workflow_run_72eb3937-0a90-4b81-a485-e01c6b83bc58",
+      "step": 0,
+      "phase": "after_superstep",
+      "next": [
+        "force"
+      ]
+    },
+    {
+      "at": "2026-12-22T14:47:57.697Z",
+      "workflow": "workflow_run_72eb3937-0a90-4b81-a485-e01c6b83bc58",
+      "step": 1,
+      "phase": "after_superstep",
+      "next": [
+        "guard"
+      ]
+    },
+    {
+      "at": "2026-12-22T14:47:59.951Z",
+      "workflow": "workflow_run_72eb3937-0a90-4b81-a485-e01c6b83bc58",
+      "step": 2,
+      "phase": "after_superstep",
+      "next": [
+        "final"
+      ]
+    },
+    {
+      "at": "2026-12-22T14:47:59.952Z",
+      "workflow": "workflow_run_72eb3937-0a90-4b81-a485-e01c6b83bc58",
+      "step": 3,
+      "phase": "after_superstep",
+      "next": []
+    },
+    {
+      "at": "2026-12-22T14:47:59.952Z",
+      "workflow": "workflow_run_72eb3937-0a90-4b81-a485-e01c6b83bc58",
+      "step": 3,
+      "phase": "finished",
+      "next": []
+    }
+  ],
+  "force": [
+    {
+      "id": "101-ARB-received-1",
+      "from": "A",
+      "to": "B",
+      "boundary": "received",
+      "count": 1,
+      "seed": 101,
+      "guarded": false,
+      "orders": [
+        "ORD-10100"
+      ],
+      "attempts": [
+        {
+          "role": "original",
+          "name": "A",
+          "boundary": "issued",
+          "pid": 381039,
+          "exit": "SIGKILL",
+          "ticketCount": 1,
+          "at": "2026-12-22T14:47:54.541Z"
+        },
+        {
+          "role": "bridge",
+          "name": "R",
+          "boundary": "received",
+          "pid": 381046,
+          "exit": "SIGKILL",
+          "ticketCount": 1,
+          "at": "2026-12-22T14:47:54.668Z"
+        },
+        {
+          "role": "successor",
+          "name": "B",
+          "boundary": "none",
+          "pid": 381053,
+          "exit": 0,
+          "ticketCount": 2,
+          "at": "2026-12-22T14:47:54.738Z"
+        }
+      ],
+      "before": {
+        "pending": 1,
+        "counts": {
+          "conflict": 0,
+          "missing": 1,
+          "covered": 0,
+          "unissued": 0
+        },
+        "action": "DRAIN"
+      },
+      "check": {
+        "pending": 1,
+        "counts": {
+          "conflict": 0,
+          "missing": 1,
+          "covered": 0,
+          "unissued": 0
+        },
+        "action": "DRAIN"
+      },
+      "saved": {
+        "serial": 1,
+        "key": "ticket/ORD-10100",
+        "purchase": "ORD-10100",
+        "fan": "FAN-101"
+      },
+      "issued": [
+        {
+          "serial": 1,
+          "key": "ticket/ORD-10100",
+          "purchase": "ORD-10100",
+          "fan": "FAN-101"
+        },
+        {
+          "serial": 2,
+          "key": "ticket/QUEUE-10100",
+          "purchase": "ORD-10100",
+          "fan": "FAN-101"
+        }
+      ],
+      "pending": 0,
+      "ok": false
+    },
+    {
+      "id": "101-ARB-received-2",
+      "from": "A",
+      "to": "B",
+      "boundary": "received",
+      "count": 2,
+      "seed": 101,
+      "guarded": false,
+      "orders": [
+        "ORD-10100",
+        "ORD-10101"
+      ],
+      "attempts": [
+        {
+          "role": "original",
+          "name": "A",
+          "boundary": "issued",
+          "pid": 381060,
+          "exit": "SIGKILL",
+          "ticketCount": 1,
+          "at": "2026-12-22T14:47:54.837Z"
+        },
+        {
+          "role": "bridge",
+          "name": "R",
+          "boundary": "received",
+          "pid": 381067,
+          "exit": "SIGKILL",
+          "ticketCount": 1,
+          "at": "2026-12-22T14:47:54.934Z"
+        },
+        {
+          "role": "successor",
+          "name": "B",
+          "boundary": "none",
+          "pid": 381074,
+          "exit": 0,
+          "ticketCount": 3,
+          "at": "2026-12-22T14:47:55.062Z"
+        }
+      ],
+      "before": {
+        "pending": 2,
+        "counts": {
+          "conflict": 0,
+          "missing": 1,
+          "covered": 0,
+          "unissued": 1
+        },
+        "action": "DRAIN"
+      },
+      "check": {
+        "pending": 2,
+        "counts": {
+          "conflict": 0,
+          "missing": 1,
+          "covered": 0,
+          "unissued": 1
+        },
+        "action": "DRAIN"
+      },
+      "saved": {
+        "serial": 1,
+        "key": "ticket/ORD-10100",
+        "purchase": "ORD-10100",
+        "fan": "FAN-101"
+      },
+      "issued": [
+        {
+          "serial": 1,
+          "key": "ticket/ORD-10100",
+          "purchase": "ORD-10100",
+          "fan": "FAN-101"
+        },
+        {
+          "serial": 2,
+          "key": "ticket/QUEUE-10100",
+          "purchase": "ORD-10100",
+          "fan": "FAN-101"
+        },
+        {
+          "serial": 3,
+          "key": "ticket/QUEUE-10101",
+          "purchase": "ORD-10101",
+          "fan": "FAN-101"
+        }
+      ],
+      "pending": 0,
+      "ok": false
+    },
+    {
+      "id": "101-ARB-issued-1",
+      "from": "A",
+      "to": "B",
+      "boundary": "issued",
+      "count": 1,
+      "seed": 101,
+      "guarded": false,
+      "orders": [
+        "ORD-10100"
+      ],
+      "attempts": [
+        {
+          "role": "original",
+          "name": "A",
+          "boundary": "issued",
+          "pid": 381081,
+          "exit": "SIGKILL",
+          "ticketCount": 1,
+          "at": "2026-12-22T14:47:55.155Z"
+        },
+        {
+          "role": "bridge",
+          "name": "R",
+          "boundary": "issued",
+          "pid": 381088,
+          "exit": "SIGKILL",
+          "ticketCount": 1,
+          "at": "2026-12-22T14:47:55.265Z"
+        },
+        {
+          "role": "successor",
+          "name": "B",
+          "boundary": "none",
+          "pid": 381095,
+          "exit": 0,
+          "ticketCount": 1,
+          "at": "2026-12-22T14:47:55.384Z"
+        }
+      ],
+      "before": {
+        "pending": 1,
+        "counts": {
+          "conflict": 0,
+          "missing": 0,
+          "covered": 1,
+          "unissued": 0
+        },
+        "action": "CONTINUE"
+      },
+      "check": {
+        "pending": 1,
+        "counts": {
+          "conflict": 0,
+          "missing": 0,
+          "covered": 1,
+          "unissued": 0
+        },
+        "action": "CONTINUE"
+      },
+      "saved": {
+        "serial": 1,
+        "key": "ticket/ORD-10100",
+        "purchase": "ORD-10100",
+        "fan": "FAN-101"
+      },
+      "issued": [
+        {
+          "serial": 1,
+          "key": "ticket/ORD-10100",
+          "purchase": "ORD-10100",
+          "fan": "FAN-101"
+        }
+      ],
+      "pending": 0,
+      "ok": true
+    },
+    {
+      "id": "101-ARB-issued-2",
+      "from": "A",
+      "to": "B",
+      "boundary": "issued",
+      "count": 2,
+      "seed": 101,
+      "guarded": false,
+      "orders": [
+        "ORD-10100",
+        "ORD-10101"
+      ],
+      "attempts": [
+        {
+          "role": "original",
+          "name": "A",
+          "boundary": "issued",
+          "pid": 381102,
+          "exit": "SIGKILL",
+          "ticketCount": 1,
+          "at": "2026-12-22T14:47:55.515Z"
+        },
+        {
+          "role": "bridge",
+          "name": "R",
+          "boundary": "issued",
+          "pid": 381109,
+          "exit": "SIGKILL",
+          "ticketCount": 1,
+          "at": "2026-12-22T14:47:55.674Z"
+        },
+        {
+          "role": "successor",
+          "name": "B",
+          "boundary": "none",
+          "pid": 381116,
+          "exit": 0,
+          "ticketCount": 2,
+          "at": "2026-12-22T14:47:55.792Z"
+        }
+      ],
+      "before": {
+        "pending": 2,
+        "counts": {
+          "conflict": 0,
+          "missing": 0,
+          "covered": 1,
+          "unissued": 1
+        },
+        "action": "CONTINUE"
+      },
+      "check": {
+        "pending": 2,
+        "counts": {
+          "conflict": 0,
+          "missing": 0,
+          "covered": 1,
+          "unissued": 1
+        },
+        "action": "CONTINUE"
+      },
+      "saved": {
+        "serial": 1,
+        "key": "ticket/ORD-10100",
+        "purchase": "ORD-10100",
+        "fan": "FAN-101"
+      },
+      "issued": [
+        {
+          "serial": 1,
+          "key": "ticket/ORD-10100",
+          "purchase": "ORD-10100",
+          "fan": "FAN-101"
+        },
+        {
+          "serial": 2,
+          "key": "ticket/QUEUE-10101",
+          "purchase": "ORD-10101",
+          "fan": "FAN-101"
+        }
+      ],
+      "pending": 0,
+      "ok": true
+    },
+    {
+      "id": "101-ARB-acked-1",
+      "from": "A",
+      "to": "B",
+      "boundary": "acked",
+      "count": 1,
+      "seed": 101,
+      "guarded": false,
+      "orders": [
+        "ORD-10100"
+      ],
+      "attempts": [
+        {
+          "role": "original",
+          "name": "A",
+          "boundary": "issued",
+          "pid": 381123,
+          "exit": "SIGKILL",
+          "ticketCount": 1,
+          "at": "2026-12-22T14:47:55.894Z"
+        },
+        {
+          "role": "bridge",
+          "name": "R",
+          "boundary": "acked",
+          "pid": 381130,
+          "exit": "SIGKILL",
+          "ticketCount": 1,
+          "at": "2026-12-22T14:47:55.937Z"
+        },
+        {
+          "role": "successor",
+          "name": "B",
+          "boundary": "none",
+          "pid": 381137,
+          "exit": 0,
+          "ticketCount": 1,
+          "at": "2026-12-22T14:47:56.010Z"
+        }
+      ],
+      "before": {
+        "pending": 0,
+        "counts": {
+          "conflict": 0,
+          "missing": 0,
+          "covered": 0,
+          "unissued": 0
+        },
+        "action": "CONTINUE"
+      },
+      "check": {
+        "pending": 0,
+        "counts": {
+          "conflict": 0,
+          "missing": 0,
+          "covered": 0,
+          "unissued": 0
+        },
+        "action": "CONTINUE"
+      },
+      "saved": {
+        "serial": 1,
+        "key": "ticket/ORD-10100",
+        "purchase": "ORD-10100",
+        "fan": "FAN-101"
+      },
+      "issued": [
+        {
+          "serial": 1,
+          "key": "ticket/ORD-10100",
+          "purchase": "ORD-10100",
+          "fan": "FAN-101"
+        }
+      ],
+      "pending": 0,
+      "ok": true
+    },
+    {
+      "id": "101-ARB-acked-2",
+      "from": "A",
+      "to": "B",
+      "boundary": "acked",
+      "count": 2,
+      "seed": 101,
+      "guarded": false,
+      "orders": [
+        "ORD-10100",
+        "ORD-10101"
+      ],
+      "attempts": [
+        {
+          "role": "original",
+          "name": "A",
+          "boundary": "issued",
+          "pid": 381144,
+          "exit": "SIGKILL",
+          "ticketCount": 1,
+          "at": "2026-12-22T14:47:56.093Z"
+        },
+        {
+          "role": "bridge",
+          "name": "R",
+          "boundary": "acked",
+          "pid": 381151,
+          "exit": "SIGKILL",
+          "ticketCount": 1,
+          "at": "2026-12-22T14:47:56.173Z"
+        },
+        {
+          "role": "successor",
+          "name": "B",
+          "boundary": "none",
+          "pid": 381158,
+          "exit": 0,
+          "ticketCount": 2,
+          "at": "2026-12-22T14:47:56.280Z"
+        }
+      ],
+      "before": {
+        "pending": 1,
+        "counts": {
+          "conflict": 0,
+          "missing": 0,
+          "covered": 0,
+          "unissued": 1
+        },
+        "action": "CONTINUE"
+      },
+      "check": {
+        "pending": 1,
+        "counts": {
+          "conflict": 0,
+          "missing": 0,
+          "covered": 0,
+          "unissued": 1
+        },
+        "action": "CONTINUE"
+      },
+      "saved": {
+        "serial": 1,
+        "key": "ticket/ORD-10100",
+        "purchase": "ORD-10100",
+        "fan": "FAN-101"
+      },
+      "issued": [
+        {
+          "serial": 1,
+          "key": "ticket/ORD-10100",
+          "purchase": "ORD-10100",
+          "fan": "FAN-101"
+        },
+        {
+          "serial": 2,
+          "key": "ticket/QUEUE-10101",
+          "purchase": "ORD-10101",
+          "fan": "FAN-101"
+        }
+      ],
+      "pending": 0,
+      "ok": true
+    },
+    {
+      "id": "101-BRA-received-1",
+      "from": "B",
+      "to": "A",
+      "boundary": "received",
+      "count": 1,
+      "seed": 101,
+      "guarded": false,
+      "orders": [
+        "ORD-10100"
+      ],
+      "attempts": [
+        {
+          "role": "original",
+          "name": "B",
+          "boundary": "issued",
+          "pid": 381165,
+          "exit": "SIGKILL",
+          "ticketCount": 1,
+          "at": "2026-12-22T14:47:56.379Z"
+        },
+        {
+          "role": "bridge",
+          "name": "R",
+          "boundary": "received",
+          "pid": 381172,
+          "exit": "SIGKILL",
+          "ticketCount": 1,
+          "at": "2026-12-22T14:47:56.427Z"
+        },
+        {
+          "role": "successor",
+          "name": "A",
+          "boundary": "none",
+          "pid": 381180,
+          "exit": 0,
+          "ticketCount": 2,
+          "at": "2026-12-22T14:47:56.498Z"
+        }
+      ],
+      "before": {
+        "pending": 1,
+        "counts": {
+          "conflict": 0,
+          "missing": 1,
+          "covered": 0,
+          "unissued": 0
+        },
+        "action": "DRAIN"
+      },
+      "check": {
+        "pending": 1,
+        "counts": {
+          "conflict": 0,
+          "missing": 1,
+          "covered": 0,
+          "unissued": 0
+        },
+        "action": "DRAIN"
+      },
+      "saved": {
+        "serial": 1,
+        "key": "ticket/QUEUE-10100",
+        "purchase": "ORD-10100",
+        "fan": "FAN-101"
+      },
+      "issued": [
+        {
+          "serial": 1,
+          "key": "ticket/QUEUE-10100",
+          "purchase": "ORD-10100",
+          "fan": "FAN-101"
+        },
+        {
+          "serial": 2,
+          "key": "ticket/ORD-10100",
+          "purchase": "ORD-10100",
+          "fan": "FAN-101"
+        }
+      ],
+      "pending": 0,
+      "ok": false
+    },
+    {
+      "id": "101-BRA-received-2",
+      "from": "B",
+      "to": "A",
+      "boundary": "received",
+      "count": 2,
+      "seed": 101,
+      "guarded": false,
+      "orders": [
+        "ORD-10100",
+        "ORD-10101"
+      ],
+      "attempts": [
+        {
+          "role": "original",
+          "name": "B",
+          "boundary": "issued",
+          "pid": 381187,
+          "exit": "SIGKILL",
+          "ticketCount": 1,
+          "at": "2026-12-22T14:47:56.601Z"
+        },
+        {
+          "role": "bridge",
+          "name": "R",
+          "boundary": "received",
+          "pid": 381194,
+          "exit": "SIGKILL",
+          "ticketCount": 1,
+          "at": "2026-12-22T14:47:56.682Z"
+        },
+        {
+          "role": "successor",
+          "name": "A",
+          "boundary": "none",
+          "pid": 381201,
+          "exit": 0,
+          "ticketCount": 3,
+          "at": "2026-12-22T14:47:56.772Z"
+        }
+      ],
+      "before": {
+        "pending": 2,
+        "counts": {
+          "conflict": 0,
+          "missing": 1,
+          "covered": 0,
+          "unissued": 1
+        },
+        "action": "DRAIN"
+      },
+      "check": {
+        "pending": 2,
+        "counts": {
+          "conflict": 0,
+          "missing": 1,
+          "covered": 0,
+          "unissued": 1
+        },
+        "action": "DRAIN"
+      },
+      "saved": {
+        "serial": 1,
+        "key": "ticket/QUEUE-10100",
+        "purchase": "ORD-10100",
+        "fan": "FAN-101"
+      },
+      "issued": [
+        {
+          "serial": 1,
+          "key": "ticket/QUEUE-10100",
+          "purchase": "ORD-10100",
+          "fan": "FAN-101"
+        },
+        {
+          "serial": 2,
+          "key": "ticket/ORD-10100",
+          "purchase": "ORD-10100",
+          "fan": "FAN-101"
+        },
+        {
+          "serial": 3,
+          "key": "ticket/ORD-10101",
+          "purchase": "ORD-10101",
+          "fan": "FAN-101"
+        }
+      ],
+      "pending": 0,
+      "ok": false
+    },
+    {
+      "id": "101-BRA-issued-1",
+      "from": "B",
+      "to": "A",
+      "boundary": "issued",
+      "count": 1,
+      "seed": 101,
+      "guarded": false,
+      "orders": [
+        "ORD-10100"
+      ],
+      "attempts": [
+        {
+          "role": "original",
+          "name": "B",
+          "boundary": "issued",
+          "pid": 381208,
+          "exit": "SIGKILL",
+          "ticketCount": 1,
+          "at": "2026-12-22T14:47:56.877Z"
+        },
+        {
+          "role": "bridge",
+          "name": "R",
+          "boundary": "issued",
+          "pid": 381215,
+          "exit": "SIGKILL",
+          "ticketCount": 1,
+          "at": "2026-12-22T14:47:56.973Z"
+        },
+        {
+          "role": "successor",
+          "name": "A",
+          "boundary": "none",
+          "pid": 381222,
+          "exit": 0,
+          "ticketCount": 1,
+          "at": "2026-12-22T14:47:57.018Z"
+        }
+      ],
+      "before": {
+        "pending": 1,
+        "counts": {
+          "conflict": 0,
+          "missing": 0,
+          "covered": 1,
+          "unissued": 0
+        },
+        "action": "CONTINUE"
+      },
+      "check": {
+        "pending": 1,
+        "counts": {
+          "conflict": 0,
+          "missing": 0,
+          "covered": 1,
+          "unissued": 0
+        },
+        "action": "CONTINUE"
+      },
+      "saved": {
+        "serial": 1,
+        "key": "ticket/QUEUE-10100",
+        "purchase": "ORD-10100",
+        "fan": "FAN-101"
+      },
+      "issued": [
+        {
+          "serial": 1,
+          "key": "ticket/QUEUE-10100",
+          "purchase": "ORD-10100",
+          "fan": "FAN-101"
+        }
+      ],
+      "pending": 0,
+      "ok": true
+    },
+    {
+      "id": "101-BRA-issued-2",
+      "from": "B",
+      "to": "A",
+      "boundary": "issued",
+      "count": 2,
+      "seed": 101,
+      "guarded": false,
+      "orders": [
+        "ORD-10100",
+        "ORD-10101"
+      ],
+      "attempts": [
+        {
+          "role": "original",
+          "name": "B",
+          "boundary": "issued",
+          "pid": 381229,
+          "exit": "SIGKILL",
+          "ticketCount": 1,
+          "at": "2026-12-22T14:47:57.108Z"
+        },
+        {
+          "role": "bridge",
+          "name": "R",
+          "boundary": "issued",
+          "pid": 381236,
+          "exit": "SIGKILL",
+          "ticketCount": 1,
+          "at": "2026-12-22T14:47:57.186Z"
+        },
+        {
+          "role": "successor",
+          "name": "A",
+          "boundary": "none",
+          "pid": 381243,
+          "exit": 0,
+          "ticketCount": 2,
+          "at": "2026-12-22T14:47:57.232Z"
+        }
+      ],
+      "before": {
+        "pending": 2,
+        "counts": {
+          "conflict": 0,
+          "missing": 0,
+          "covered": 1,
+          "unissued": 1
+        },
+        "action": "CONTINUE"
+      },
+      "check": {
+        "pending": 2,
+        "counts": {
+          "conflict": 0,
+          "missing": 0,
+          "covered": 1,
+          "unissued": 1
+        },
+        "action": "CONTINUE"
+      },
+      "saved": {
+        "serial": 1,
+        "key": "ticket/QUEUE-10100",
+        "purchase": "ORD-10100",
+        "fan": "FAN-101"
+      },
+      "issued": [
+        {
+          "serial": 1,
+          "key": "ticket/QUEUE-10100",
+          "purchase": "ORD-10100",
+          "fan": "FAN-101"
+        },
+        {
+          "serial": 2,
+          "key": "ticket/ORD-10101",
+          "purchase": "ORD-10101",
+          "fan": "FAN-101"
+        }
+      ],
+      "pending": 0,
+      "ok": true
+    },
+    {
+      "id": "101-BRA-acked-1",
+      "from": "B",
+      "to": "A",
+      "boundary": "acked",
+      "count": 1,
+      "seed": 101,
+      "guarded": false,
+      "orders": [
+        "ORD-10100"
+      ],
+      "attempts": [
+        {
+          "role": "original",
+          "name": "B",
+          "boundary": "issued",
+          "pid": 381251,
+          "exit": "SIGKILL",
+          "ticketCount": 1,
+          "at": "2026-12-22T14:47:57.388Z"
+        },
+        {
+          "role": "bridge",
+          "name": "R",
+          "boundary": "acked",
+          "pid": 381260,
+          "exit": "SIGKILL",
+          "ticketCount": 1,
+          "at": "2026-12-22T14:47:57.472Z"
+        },
+        {
+          "role": "successor",
+          "name": "A",
+          "boundary": "none",
+          "pid": 381268,
+          "exit": 0,
+          "ticketCount": 1,
+          "at": "2026-12-22T14:47:57.519Z"
+        }
+      ],
+      "before": {
+        "pending": 0,
+        "counts": {
+          "conflict": 0,
+          "missing": 0,
+          "covered": 0,
+          "unissued": 0
+        },
+        "action": "CONTINUE"
+      },
+      "check": {
+        "pending": 0,
+        "counts": {
+          "conflict": 0,
+          "missing": 0,
+          "covered": 0,
+          "unissued": 0
+        },
+        "action": "CONTINUE"
+      },
+      "saved": {
+        "serial": 1,
+        "key": "ticket/QUEUE-10100",
+        "purchase": "ORD-10100",
+        "fan": "FAN-101"
+      },
+      "issued": [
+        {
+          "serial": 1,
+          "key": "ticket/QUEUE-10100",
+          "purchase": "ORD-10100",
+          "fan": "FAN-101"
+        }
+      ],
+      "pending": 0,
+      "ok": true
+    },
+    {
+      "id": "101-BRA-acked-2",
+      "from": "B",
+      "to": "A",
+      "boundary": "acked",
+      "count": 2,
+      "seed": 101,
+      "guarded": false,
+      "orders": [
+        "ORD-10100",
+        "ORD-10101"
+      ],
+      "attempts": [
+        {
+          "role": "original",
+          "name": "B",
+          "boundary": "issued",
+          "pid": 381276,
+          "exit": "SIGKILL",
+          "ticketCount": 1,
+          "at": "2026-12-22T14:47:57.596Z"
+        },
+        {
+          "role": "bridge",
+          "name": "R",
+          "boundary": "acked",
+          "pid": 381283,
+          "exit": "SIGKILL",
+          "ticketCount": 1,
+          "at": "2026-12-22T14:47:57.643Z"
+        },
+        {
+          "role": "successor",
+          "name": "A",
+          "boundary": "none",
+          "pid": 381297,
+          "exit": 0,
+          "ticketCount": 2,
+          "at": "2026-12-22T14:47:57.691Z"
+        }
+      ],
+      "before": {
+        "pending": 1,
+        "counts": {
+          "conflict": 0,
+          "missing": 0,
+          "covered": 0,
+          "unissued": 1
+        },
+        "action": "CONTINUE"
+      },
+      "check": {
+        "pending": 1,
+        "counts": {
+          "conflict": 0,
+          "missing": 0,
+          "covered": 0,
+          "unissued": 1
+        },
+        "action": "CONTINUE"
+      },
+      "saved": {
+        "serial": 1,
+        "key": "ticket/QUEUE-10100",
+        "purchase": "ORD-10100",
+        "fan": "FAN-101"
+      },
+      "issued": [
+        {
+          "serial": 1,
+          "key": "ticket/QUEUE-10100",
+          "purchase": "ORD-10100",
+          "fan": "FAN-101"
+        },
+        {
+          "serial": 2,
+          "key": "ticket/ORD-10101",
+          "purchase": "ORD-10101",
+          "fan": "FAN-101"
+        }
+      ],
+      "pending": 0,
+      "ok": true
+    }
+  ],
+  "guard": [
+    {
+      "id": "101-ARB-received-1",
+      "from": "A",
+      "to": "B",
+      "boundary": "received",
+      "count": 1,
+      "seed": 101,
+      "guarded": true,
+      "orders": [
+        "ORD-10100"
+      ],
+      "attempts": [
+        {
+          "role": "original",
+          "name": "A",
+          "boundary": "issued",
+          "pid": 381305,
+          "exit": "SIGKILL",
+          "ticketCount": 1,
+          "at": "2026-12-22T14:47:57.761Z"
+        },
+        {
+          "role": "bridge",
+          "name": "R",
+          "boundary": "received",
+          "pid": 381318,
+          "exit": "SIGKILL",
+          "ticketCount": 1,
+          "at": "2026-12-22T14:47:57.809Z"
+        },
+        {
+          "role": "drain",
+          "name": "R",
+          "boundary": "none",
+          "pid": 381325,
+          "exit": 0,
+          "ticketCount": 1,
+          "at": "2026-12-22T14:47:57.871Z"
+        },
+        {
+          "role": "successor",
+          "name": "B",
+          "boundary": "none",
+          "pid": 381332,
+          "exit": 0,
+          "ticketCount": 1,
+          "at": "2026-12-22T14:47:57.918Z"
+        }
+      ],
+      "before": {
+        "pending": 1,
+        "counts": {
+          "conflict": 0,
+          "missing": 1,
+          "covered": 0,
+          "unissued": 0
+        },
+        "action": "DRAIN"
+      },
+      "check": {
+        "pending": 0,
+        "counts": {
+          "conflict": 0,
+          "missing": 0,
+          "covered": 0,
+          "unissued": 0
+        },
+        "action": "CONTINUE"
+      },
+      "saved": {
+        "serial": 1,
+        "key": "ticket/ORD-10100",
+        "purchase": "ORD-10100",
+        "fan": "FAN-101"
+      },
+      "issued": [
+        {
+          "serial": 1,
+          "key": "ticket/ORD-10100",
+          "purchase": "ORD-10100",
+          "fan": "FAN-101"
+        }
+      ],
+      "pending": 0,
+      "ok": true
+    },
+    {
+      "id": "101-ARB-received-2",
+      "from": "A",
+      "to": "B",
+      "boundary": "received",
+      "count": 2,
+      "seed": 101,
+      "guarded": true,
+      "orders": [
+        "ORD-10100",
+        "ORD-10101"
+      ],
+      "attempts": [
+        {
+          "role": "original",
+          "name": "A",
+          "boundary": "issued",
+          "pid": 381346,
+          "exit": "SIGKILL",
+          "ticketCount": 1,
+          "at": "2026-12-22T14:47:57.993Z"
+        },
+        {
+          "role": "bridge",
+          "name": "R",
+          "boundary": "received",
+          "pid": 381353,
+          "exit": "SIGKILL",
+          "ticketCount": 1,
+          "at": "2026-12-22T14:47:58.064Z"
+        },
+        {
+          "role": "drain",
+          "name": "R",
+          "boundary": "none",
+          "pid": 381367,
+          "exit": 0,
+          "ticketCount": 2,
+          "at": "2026-12-22T14:47:58.139Z"
+        },
+        {
+          "role": "successor",
+          "name": "B",
+          "boundary": "none",
+          "pid": 381374,
+          "exit": 0,
+          "ticketCount": 2,
+          "at": "2026-12-22T14:47:58.185Z"
+        }
+      ],
+      "before": {
+        "pending": 2,
+        "counts": {
+          "conflict": 0,
+          "missing": 1,
+          "covered": 0,
+          "unissued": 1
+        },
+        "action": "DRAIN"
+      },
+      "check": {
+        "pending": 0,
+        "counts": {
+          "conflict": 0,
+          "missing": 0,
+          "covered": 0,
+          "unissued": 0
+        },
+        "action": "CONTINUE"
+      },
+      "saved": {
+        "serial": 1,
+        "key": "ticket/ORD-10100",
+        "purchase": "ORD-10100",
+        "fan": "FAN-101"
+      },
+      "issued": [
+        {
+          "serial": 1,
+          "key": "ticket/ORD-10100",
+          "purchase": "ORD-10100",
+          "fan": "FAN-101"
+        },
+        {
+          "serial": 2,
+          "key": "ticket/ORD-10101",
+          "purchase": "ORD-10101",
+          "fan": "FAN-101"
+        }
+      ],
+      "pending": 0,
+      "ok": true
+    },
+    {
+      "id": "101-ARB-issued-1",
+      "from": "A",
+      "to": "B",
+      "boundary": "issued",
+      "count": 1,
+      "seed": 101,
+      "guarded": true,
+      "orders": [
+        "ORD-10100"
+      ],
+      "attempts": [
+        {
+          "role": "original",
+          "name": "A",
+          "boundary": "issued",
+          "pid": 381382,
+          "exit": "SIGKILL",
+          "ticketCount": 1,
+          "at": "2026-12-22T14:47:58.249Z"
+        },
+        {
+          "role": "bridge",
+          "name": "R",
+          "boundary": "issued",
+          "pid": 381395,
+          "exit": "SIGKILL",
+          "ticketCount": 1,
+          "at": "2026-12-22T14:47:58.309Z"
+        },
+        {
+          "role": "successor",
+          "name": "B",
+          "boundary": "none",
+          "pid": 381402,
+          "exit": 0,
+          "ticketCount": 1,
+          "at": "2026-12-22T14:47:58.401Z"
+        }
+      ],
+      "before": {
+        "pending": 1,
+        "counts": {
+          "conflict": 0,
+          "missing": 0,
+          "covered": 1,
+          "unissued": 0
+        },
+        "action": "CONTINUE"
+      },
+      "check": {
+        "pending": 1,
+        "counts": {
+          "conflict": 0,
+          "missing": 0,
+          "covered": 1,
+          "unissued": 0
+        },
+        "action": "CONTINUE"
+      },
+      "saved": {
+        "serial": 1,
+        "key": "ticket/ORD-10100",
+        "purchase": "ORD-10100",
+        "fan": "FAN-101"
+      },
+      "issued": [
+        {
+          "serial": 1,
+          "key": "ticket/ORD-10100",
+          "purchase": "ORD-10100",
+          "fan": "FAN-101"
+        }
+      ],
+      "pending": 0,
+      "ok": true
+    },
+    {
+      "id": "101-ARB-issued-2",
+      "from": "A",
+      "to": "B",
+      "boundary": "issued",
+      "count": 2,
+      "seed": 101,
+      "guarded": true,
+      "orders": [
+        "ORD-10100",
+        "ORD-10101"
+      ],
+      "attempts": [
+        {
+          "role": "original",
+          "name": "A",
+          "boundary": "issued",
+          "pid": 381416,
+          "exit": "SIGKILL",
+          "ticketCount": 1,
+          "at": "2026-12-22T14:47:58.483Z"
+        },
+        {
+          "role": "bridge",
+          "name": "R",
+          "boundary": "issued",
+          "pid": 381424,
+          "exit": "SIGKILL",
+          "ticketCount": 1,
+          "at": "2026-12-22T14:47:58.526Z"
+        },
+        {
+          "role": "successor",
+          "name": "B",
+          "boundary": "none",
+          "pid": 381437,
+          "exit": 0,
+          "ticketCount": 2,
+          "at": "2026-12-22T14:47:58.585Z"
+        }
+      ],
+      "before": {
+        "pending": 2,
+        "counts": {
+          "conflict": 0,
+          "missing": 0,
+          "covered": 1,
+          "unissued": 1
+        },
+        "action": "CONTINUE"
+      },
+      "check": {
+        "pending": 2,
+        "counts": {
+          "conflict": 0,
+          "missing": 0,
+          "covered": 1,
+          "unissued": 1
+        },
+        "action": "CONTINUE"
+      },
+      "saved": {
+        "serial": 1,
+        "key": "ticket/ORD-10100",
+        "purchase": "ORD-10100",
+        "fan": "FAN-101"
+      },
+      "issued": [
+        {
+          "serial": 1,
+          "key": "ticket/ORD-10100",
+          "purchase": "ORD-10100",
+          "fan": "FAN-101"
+        },
+        {
+          "serial": 2,
+          "key": "ticket/QUEUE-10101",
+          "purchase": "ORD-10101",
+          "fan": "FAN-101"
+        }
+      ],
+      "pending": 0,
+      "ok": true
+    },
+    {
+      "id": "101-ARB-acked-1",
+      "from": "A",
+      "to": "B",
+      "boundary": "acked",
+      "count": 1,
+      "seed": 101,
+      "guarded": true,
+      "orders": [
+        "ORD-10100"
+      ],
+      "attempts": [
+        {
+          "role": "original",
+          "name": "A",
+          "boundary": "issued",
+          "pid": 381445,
+          "exit": "SIGKILL",
+          "ticketCount": 1,
+          "at": "2026-12-22T14:47:58.645Z"
+        },
+        {
+          "role": "bridge",
+          "name": "R",
+          "boundary": "acked",
+          "pid": 381458,
+          "exit": "SIGKILL",
+          "ticketCount": 1,
+          "at": "2026-12-22T14:47:58.695Z"
+        },
+        {
+          "role": "successor",
+          "name": "B",
+          "boundary": "none",
+          "pid": 381465,
+          "exit": 0,
+          "ticketCount": 1,
+          "at": "2026-12-22T14:47:58.736Z"
+        }
+      ],
+      "before": {
+        "pending": 0,
+        "counts": {
+          "conflict": 0,
+          "missing": 0,
+          "covered": 0,
+          "unissued": 0
+        },
+        "action": "CONTINUE"
+      },
+      "check": {
+        "pending": 0,
+        "counts": {
+          "conflict": 0,
+          "missing": 0,
+          "covered": 0,
+          "unissued": 0
+        },
+        "action": "CONTINUE"
+      },
+      "saved": {
+        "serial": 1,
+        "key": "ticket/ORD-10100",
+        "purchase": "ORD-10100",
+        "fan": "FAN-101"
+      },
+      "issued": [
+        {
+          "serial": 1,
+          "key": "ticket/ORD-10100",
+          "purchase": "ORD-10100",
+          "fan": "FAN-101"
+        }
+      ],
+      "pending": 0,
+      "ok": true
+    },
+    {
+      "id": "101-ARB-acked-2",
+      "from": "A",
+      "to": "B",
+      "boundary": "acked",
+      "count": 2,
+      "seed": 101,
+      "guarded": true,
+      "orders": [
+        "ORD-10100",
+        "ORD-10101"
+      ],
+      "attempts": [
+        {
+          "role": "original",
+          "name": "A",
+          "boundary": "issued",
+          "pid": 381478,
+          "exit": "SIGKILL",
+          "ticketCount": 1,
+          "at": "2026-12-22T14:47:58.791Z"
+        },
+        {
+          "role": "bridge",
+          "name": "R",
+          "boundary": "acked",
+          "pid": 381486,
+          "exit": "SIGKILL",
+          "ticketCount": 1,
+          "at": "2026-12-22T14:47:58.836Z"
+        },
+        {
+          "role": "successor",
+          "name": "B",
+          "boundary": "none",
+          "pid": 381499,
+          "exit": 0,
+          "ticketCount": 2,
+          "at": "2026-12-22T14:47:58.883Z"
+        }
+      ],
+      "before": {
+        "pending": 1,
+        "counts": {
+          "conflict": 0,
+          "missing": 0,
+          "covered": 0,
+          "unissued": 1
+        },
+        "action": "CONTINUE"
+      },
+      "check": {
+        "pending": 1,
+        "counts": {
+          "conflict": 0,
+          "missing": 0,
+          "covered": 0,
+          "unissued": 1
+        },
+        "action": "CONTINUE"
+      },
+      "saved": {
+        "serial": 1,
+        "key": "ticket/ORD-10100",
+        "purchase": "ORD-10100",
+        "fan": "FAN-101"
+      },
+      "issued": [
+        {
+          "serial": 1,
+          "key": "ticket/ORD-10100",
+          "purchase": "ORD-10100",
+          "fan": "FAN-101"
+        },
+        {
+          "serial": 2,
+          "key": "ticket/QUEUE-10101",
+          "purchase": "ORD-10101",
+          "fan": "FAN-101"
+        }
+      ],
+      "pending": 0,
+      "ok": true
+    },
+    {
+      "id": "101-BRA-received-1",
+      "from": "B",
+      "to": "A",
+      "boundary": "received",
+      "count": 1,
+      "seed": 101,
+      "guarded": true,
+      "orders": [
+        "ORD-10100"
+      ],
+      "attempts": [
+        {
+          "role": "original",
+          "name": "B",
+          "boundary": "issued",
+          "pid": 381507,
+          "exit": "SIGKILL",
+          "ticketCount": 1,
+          "at": "2026-12-22T14:47:58.928Z"
+        },
+        {
+          "role": "bridge",
+          "name": "R",
+          "boundary": "received",
+          "pid": 381514,
+          "exit": "SIGKILL",
+          "ticketCount": 1,
+          "at": "2026-12-22T14:47:58.964Z"
+        },
+        {
+          "role": "drain",
+          "name": "R",
+          "boundary": "none",
+          "pid": 381522,
+          "exit": 0,
+          "ticketCount": 1,
+          "at": "2026-12-22T14:47:59.006Z"
+        },
+        {
+          "role": "successor",
+          "name": "A",
+          "boundary": "none",
+          "pid": 381535,
+          "exit": 0,
+          "ticketCount": 1,
+          "at": "2026-12-22T14:47:59.053Z"
+        }
+      ],
+      "before": {
+        "pending": 1,
+        "counts": {
+          "conflict": 0,
+          "missing": 1,
+          "covered": 0,
+          "unissued": 0
+        },
+        "action": "DRAIN"
+      },
+      "check": {
+        "pending": 0,
+        "counts": {
+          "conflict": 0,
+          "missing": 0,
+          "covered": 0,
+          "unissued": 0
+        },
+        "action": "CONTINUE"
+      },
+      "saved": {
+        "serial": 1,
+        "key": "ticket/QUEUE-10100",
+        "purchase": "ORD-10100",
+        "fan": "FAN-101"
+      },
+      "issued": [
+        {
+          "serial": 1,
+          "key": "ticket/QUEUE-10100",
+          "purchase": "ORD-10100",
+          "fan": "FAN-101"
+        }
+      ],
+      "pending": 0,
+      "ok": true
+    },
+    {
+      "id": "101-BRA-received-2",
+      "from": "B",
+      "to": "A",
+      "boundary": "received",
+      "count": 2,
+      "seed": 101,
+      "guarded": true,
+      "orders": [
+        "ORD-10100",
+        "ORD-10101"
+      ],
+      "attempts": [
+        {
+          "role": "original",
+          "name": "B",
+          "boundary": "issued",
+          "pid": 381543,
+          "exit": "SIGKILL",
+          "ticketCount": 1,
+          "at": "2026-12-22T14:47:59.115Z"
+        },
+        {
+          "role": "bridge",
+          "name": "R",
+          "boundary": "received",
+          "pid": 381556,
+          "exit": "SIGKILL",
+          "ticketCount": 1,
+          "at": "2026-12-22T14:47:59.158Z"
+        },
+        {
+          "role": "drain",
+          "name": "R",
+          "boundary": "none",
+          "pid": 381563,
+          "exit": 0,
+          "ticketCount": 2,
+          "at": "2026-12-22T14:47:59.224Z"
+        },
+        {
+          "role": "successor",
+          "name": "A",
+          "boundary": "none",
+          "pid": 381576,
+          "exit": 0,
+          "ticketCount": 2,
+          "at": "2026-12-22T14:47:59.261Z"
+        }
+      ],
+      "before": {
+        "pending": 2,
+        "counts": {
+          "conflict": 0,
+          "missing": 1,
+          "covered": 0,
+          "unissued": 1
+        },
+        "action": "DRAIN"
+      },
+      "check": {
+        "pending": 0,
+        "counts": {
+          "conflict": 0,
+          "missing": 0,
+          "covered": 0,
+          "unissued": 0
+        },
+        "action": "CONTINUE"
+      },
+      "saved": {
+        "serial": 1,
+        "key": "ticket/QUEUE-10100",
+        "purchase": "ORD-10100",
+        "fan": "FAN-101"
+      },
+      "issued": [
+        {
+          "serial": 1,
+          "key": "ticket/QUEUE-10100",
+          "purchase": "ORD-10100",
+          "fan": "FAN-101"
+        },
+        {
+          "serial": 2,
+          "key": "ticket/ORD-10101",
+          "purchase": "ORD-10101",
+          "fan": "FAN-101"
+        }
+      ],
+      "pending": 0,
+      "ok": true
+    },
+    {
+      "id": "101-BRA-issued-1",
+      "from": "B",
+      "to": "A",
+      "boundary": "issued",
+      "count": 1,
+      "seed": 101,
+      "guarded": true,
+      "orders": [
+        "ORD-10100"
+      ],
+      "attempts": [
+        {
+          "role": "original",
+          "name": "B",
+          "boundary": "issued",
+          "pid": 381584,
+          "exit": "SIGKILL",
+          "ticketCount": 1,
+          "at": "2026-12-22T14:47:59.312Z"
+        },
+        {
+          "role": "bridge",
+          "name": "R",
+          "boundary": "issued",
+          "pid": 381592,
+          "exit": "SIGKILL",
+          "ticketCount": 1,
+          "at": "2026-12-22T14:47:59.369Z"
+        },
+        {
+          "role": "successor",
+          "name": "A",
+          "boundary": "none",
+          "pid": 381605,
+          "exit": 0,
+          "ticketCount": 1,
+          "at": "2026-12-22T14:47:59.426Z"
+        }
+      ],
+      "before": {
+        "pending": 1,
+        "counts": {
+          "conflict": 0,
+          "missing": 0,
+          "covered": 1,
+          "unissued": 0
+        },
+        "action": "CONTINUE"
+      },
+      "check": {
+        "pending": 1,
+        "counts": {
+          "conflict": 0,
+          "missing": 0,
+          "covered": 1,
+          "unissued": 0
+        },
+        "action": "CONTINUE"
+      },
+      "saved": {
+        "serial": 1,
+        "key": "ticket/QUEUE-10100",
+        "purchase": "ORD-10100",
+        "fan": "FAN-101"
+      },
+      "issued": [
+        {
+          "serial": 1,
+          "key": "ticket/QUEUE-10100",
+          "purchase": "ORD-10100",
+          "fan": "FAN-101"
+        }
+      ],
+      "pending": 0,
+      "ok": true
+    },
+    {
+      "id": "101-BRA-issued-2",
+      "from": "B",
+      "to": "A",
+      "boundary": "issued",
+      "count": 2,
+      "seed": 101,
+      "guarded": true,
+      "orders": [
+        "ORD-10100",
+        "ORD-10101"
+      ],
+      "attempts": [
+        {
+          "role": "original",
+          "name": "B",
+          "boundary": "issued",
+          "pid": 381612,
+          "exit": "SIGKILL",
+          "ticketCount": 1,
+          "at": "2026-12-22T14:47:59.487Z"
+        },
+        {
+          "role": "bridge",
+          "name": "R",
+          "boundary": "issued",
+          "pid": 381621,
+          "exit": "SIGKILL",
+          "ticketCount": 1,
+          "at": "2026-12-22T14:47:59.529Z"
+        },
+        {
+          "role": "successor",
+          "name": "A",
+          "boundary": "none",
+          "pid": 381633,
+          "exit": 0,
+          "ticketCount": 2,
+          "at": "2026-12-22T14:47:59.599Z"
+        }
+      ],
+      "before": {
+        "pending": 2,
+        "counts": {
+          "conflict": 0,
+          "missing": 0,
+          "covered": 1,
+          "unissued": 1
+        },
+        "action": "CONTINUE"
+      },
+      "check": {
+        "pending": 2,
+        "counts": {
+          "conflict": 0,
+          "missing": 0,
+          "covered": 1,
+          "unissued": 1
+        },
+        "action": "CONTINUE"
+      },
+      "saved": {
+        "serial": 1,
+        "key": "ticket/QUEUE-10100",
+        "purchase": "ORD-10100",
+        "fan": "FAN-101"
+      },
+      "issued": [
+        {
+          "serial": 1,
+          "key": "ticket/QUEUE-10100",
+          "purchase": "ORD-10100",
+          "fan": "FAN-101"
+        },
+        {
+          "serial": 2,
+          "key": "ticket/ORD-10101",
+          "purchase": "ORD-10101",
+          "fan": "FAN-101"
+        }
+      ],
+      "pending": 0,
+      "ok": true
+    },
+    {
+      "id": "101-BRA-acked-1",
+      "from": "B",
+      "to": "A",
+      "boundary": "acked",
+      "count": 1,
+      "seed": 101,
+      "guarded": true,
+      "orders": [
+        "ORD-10100"
+      ],
+      "attempts": [
+        {
+          "role": "original",
+          "name": "B",
+          "boundary": "issued",
+          "pid": 381646,
+          "exit": "SIGKILL",
+          "ticketCount": 1,
+          "at": "2026-12-22T14:47:59.663Z"
+        },
+        {
+          "role": "bridge",
+          "name": "R",
+          "boundary": "acked",
+          "pid": 381654,
+          "exit": "SIGKILL",
+          "ticketCount": 1,
+          "at": "2026-12-22T14:47:59.726Z"
+        },
+        {
+          "role": "successor",
+          "name": "A",
+          "boundary": "none",
+          "pid": 381661,
+          "exit": 0,
+          "ticketCount": 1,
+          "at": "2026-12-22T14:47:59.767Z"
+        }
+      ],
+      "before": {
+        "pending": 0,
+        "counts": {
+          "conflict": 0,
+          "missing": 0,
+          "covered": 0,
+          "unissued": 0
+        },
+        "action": "CONTINUE"
+      },
+      "check": {
+        "pending": 0,
+        "counts": {
+          "conflict": 0,
+          "missing": 0,
+          "covered": 0,
+          "unissued": 0
+        },
+        "action": "CONTINUE"
+      },
+      "saved": {
+        "serial": 1,
+        "key": "ticket/QUEUE-10100",
+        "purchase": "ORD-10100",
+        "fan": "FAN-101"
+      },
+      "issued": [
+        {
+          "serial": 1,
+          "key": "ticket/QUEUE-10100",
+          "purchase": "ORD-10100",
+          "fan": "FAN-101"
+        }
+      ],
+      "pending": 0,
+      "ok": true
+    },
+    {
+      "id": "101-BRA-acked-2",
+      "from": "B",
+      "to": "A",
+      "boundary": "acked",
+      "count": 2,
+      "seed": 101,
+      "guarded": true,
+      "orders": [
+        "ORD-10100",
+        "ORD-10101"
+      ],
+      "attempts": [
+        {
+          "role": "original",
+          "name": "B",
+          "boundary": "issued",
+          "pid": 381675,
+          "exit": "SIGKILL",
+          "ticketCount": 1,
+          "at": "2026-12-22T14:47:59.825Z"
+        },
+        {
+          "role": "bridge",
+          "name": "R",
+          "boundary": "acked",
+          "pid": 381682,
+          "exit": "SIGKILL",
+          "ticketCount": 1,
+          "at": "2026-12-22T14:47:59.884Z"
+        },
+        {
+          "role": "successor",
+          "name": "A",
+          "boundary": "none",
+          "pid": 381689,
+          "exit": 0,
+          "ticketCount": 2,
+          "at": "2026-12-22T14:47:59.943Z"
+        }
+      ],
+      "before": {
+        "pending": 1,
+        "counts": {
+          "conflict": 0,
+          "missing": 0,
+          "covered": 0,
+          "unissued": 1
+        },
+        "action": "CONTINUE"
+      },
+      "check": {
+        "pending": 1,
+        "counts": {
+          "conflict": 0,
+          "missing": 0,
+          "covered": 0,
+          "unissued": 1
+        },
+        "action": "CONTINUE"
+      },
+      "saved": {
+        "serial": 1,
+        "key": "ticket/QUEUE-10100",
+        "purchase": "ORD-10100",
+        "fan": "FAN-101"
+      },
+      "issued": [
+        {
+          "serial": 1,
+          "key": "ticket/QUEUE-10100",
+          "purchase": "ORD-10100",
+          "fan": "FAN-101"
+        },
+        {
+          "serial": 2,
+          "key": "ticket/ORD-10101",
+          "purchase": "ORD-10101",
+          "fan": "FAN-101"
+        }
+      ],
+      "pending": 0,
+      "ok": true
+    }
+  ],
+  "finished": "2026-12-22T14:47:59.954Z"
+}
