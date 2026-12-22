@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" fill="none" role="img" aria-label="Pip, the Encore night owl">
+<path fill="#b8acff" d="M6 7 25 16Q40 12 55 16L74 7 70 30C83 57 60 73 40 76 20 73-3 57 10 30Z"/>
+<path fill="#191733" d="M12 26Q27 19 40 31 54 19 68 26C80 46 60 69 40 59 20 69 0 46 12 26"/>
+<circle cx="25" cy="42" r="12" fill="#fff4dc"/><circle cx="55" cy="42" r="12" fill="#fff4dc"/>
+<g fill="#191733"><circle cx="28" cy="43" r="7.5"/><circle cx="52" cy="43" r="7.5"/></g>
+<path d="m33 54 7-5 7 5-7 9Z" fill="#ff9859"/>
+<g fill="#fff"><circle cx="30" cy="40" r="2.3"/><circle cx="54" cy="40" r="2.3"/></g>
+</svg>

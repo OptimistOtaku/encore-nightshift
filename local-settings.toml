@@ -1,0 +1,8 @@
+[provider_profiles.lmstudio]
+base_url = "http://127.0.0.1:4983/v1"
+authentication = { primary = { source = "none" } }
+[model_profiles.local]
+provider_profile = "lmstudio"
+base_model = "qwen3-0.6b"
+[roles]
+build = "local"

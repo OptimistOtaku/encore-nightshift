@@ -1,0 +1,64 @@
+1
+00:00:00,200 --> 00:00:03,313
+Would you trust an AI team to work while you sleep?
+
+2
+00:00:04,200 --> 00:00:05,464
+Meet Encore.
+
+3
+00:00:06,100 --> 00:00:08,583
+One fan. One order. One ticket.
+
+4
+00:00:10,010 --> 00:00:11,661
+Then, the worker dies.
+
+5
+00:00:12,060 --> 00:00:15,101
+The next release picks up the job. And prints another.
+
+6
+00:00:16,040 --> 00:00:19,419
+Both versions passed alone. Together? Two tickets.
+
+7
+00:00:20,120 --> 00:00:23,286
+So we built Encore with Tirion, to test the handoff.
+
+8
+00:00:24,030 --> 00:00:27,850
+Omega runs the team. Every completed case gets a receipt.
+
+9
+00:00:28,120 --> 00:00:31,137
+Seven cases in, we killed Encore itself.
+
+10
+00:00:32,080 --> 00:00:35,737
+New process. Same seven results. Nothing repeated.
+
+11
+00:00:36,040 --> 00:00:39,579
+Tirion proposed a fix. Rolling back broke it again.
+
+12
+00:00:40,150 --> 00:00:43,401
+The second fix linked both IDs to the same ticket.
+
+13
+00:00:44,030 --> 00:00:47,441
+And if the same fan really buys twice? Two tickets.
+
+14
+00:00:48,050 --> 00:00:50,880
+Forty follow-up tests. Forty passes.
+
+15
+00:00:52,100 --> 00:00:55,820
+The cloud check? Still unverified. So we held the release.
+
+16
+00:00:56,080 --> 00:00:59,649
+Encore. Sleep on it. Wake up to proof.
+

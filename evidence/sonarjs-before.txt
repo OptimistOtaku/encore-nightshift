@@ -1,0 +1,12 @@
+
+encore.js
+   4:9   error  Remove this unused import of 'existsSync'                                   sonarjs/unused-import
+   4:20  error  Remove this unused import of 'readFileSync'                                 sonarjs/unused-import
+  21:32  error  Make sure the "PATH" variable only contains fixed, unwriteable directories  sonarjs/no-os-command-from-path
+
+review.js
+  20:28  error  Make sure the "PATH" variable only contains fixed, unwriteable directories                                      sonarjs/no-os-command-from-path
+  25:51  error  Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking  sonarjs/super-linear-regex
+
+✖ 5 problems (5 errors, 0 warnings)
+

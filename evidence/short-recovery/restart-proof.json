@@ -1,0 +1,11 @@
+{
+  "run": "judge-1797941882230",
+  "killed": 51694,
+  "restarted": 51978,
+  "signal": "SIGKILL",
+  "savedStep": 1,
+  "preserved": 7,
+  "completed": 32,
+  "repeated": 0,
+  "verifiedAt": "2026-12-22T12:18:24.295Z"
+}

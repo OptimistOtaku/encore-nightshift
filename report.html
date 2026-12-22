@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PAGE_TITLE</title>
+<link rel="icon" href="PIP_ASSET">
+<style>
+*{box-sizing:border-box}body{--ink:#171e25;--rule:#d9dcd7;--sage:#067455;--red:#ad3825;--paper:#f6f6f1;margin:0;background:var(--paper);color:var(--ink);font:15px/1.48 Arial,sans-serif}
+main,header>div{width:min(1180px,92%);margin:auto}header{background:#141e24;color:white}header>div,.row,.brand,nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+header>div{padding:19px 0;justify-content:space-between}.brand{font-size:24px;letter-spacing:-1.3px;font-weight:bold;gap:10px}.mark{display:flex;gap:3px;transform:skew(-19deg);margin:0 4px}.mark i{width:6px;background:#ff7841;height:24px}
+nav a{color:#d5deda;text-decoration:none;font-size:14px}nav a:hover{text-decoration:underline}
+main{padding-bottom:60px}h1,h2,p{margin:0}h1{font-size:clamp(36px,4.6vw,64px);line-height:1.01;letter-spacing:-.063em;margin:22px 0 18px;max-width:560px}
+h2{font-size:25px;letter-spacing:-1px}.muted,small{color:#536166}.label,.tag,code,select,button,.mono{font:600 12px/1.45 ui-monospace,'Liberation Mono',monospace}.label{text-transform:uppercase;letter-spacing:1.25px}
+.tag{padding:6px 10px;border-radius:5px;display:inline-block;background:#e6eae6}.fail{background:#ffe4d6;color:#9b301e}.pass{background:#d7f3e6;color:#00573f}
+.spread{justify-content:space-between}.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:34px;padding:37px 0 31px}.hero p{max-width:500px;font-size:17px;color:#465359}
+.art{background-color:#202d34;background-image:radial-gradient(#45555c 1px,transparent 1px);background-size:16px 16px;min-height:276px;border-radius:15px;color:white;position:relative;display:grid;place-items:center;overflow:hidden}
+.art>small{position:absolute;bottom:14px;color:#b3c5c8;font:11px monospace;letter-spacing:1.5px}.ticket{color:#141e24;width:min(310px,68%);border-radius:10px;position:absolute;top:50%;left:50%;background:#ff8654;transform:translate(-41%,-41%) rotate(5deg);box-shadow:0 10px 20px #05151c44;display:flex;mask:radial-gradient(circle at calc(100% - 68px) 0,transparent 7px,#000 7.5px),radial-gradient(circle at calc(100% - 68px) 100%,transparent 7px,#000 7.5px);mask-composite:intersect}
+.ticket:first-child{background:#fdf7d9;transform:translate(-64%,-70%) rotate(-8deg)}
+.ticket:only-of-type{transform:translate(-50%,-55%) rotate(-5deg)}.stub{width:68px;border-left:2px dashed #252f3855;display:grid;place-items:center}
+.stub b{writing-mode:vertical-rl;font:700 15px monospace;letter-spacing:2px}.face{flex:1;padding:16px}.face strong{display:block;font-size:clamp(24px,3vw,33px);letter-spacing:-1.8px}.barcode{background:repeating-linear-gradient(90deg,#161e23 0 2px,transparent 2px 5px,#161e23 5px 9px,transparent 9px 11px,#161e23 11px 12px,transparent 12px 15px);height:25px;margin-top:8px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--rule);padding:20px 0;gap:14px}.metrics div+div{border-left:1px solid var(--rule);padding-left:23px}.metrics strong{display:block;font-size:27px;letter-spacing:-1px}
+section{padding:32px 0;border-bottom:1px solid var(--rule)}
+.box{background:white;border:1px solid var(--rule);border-radius:12px;padding:20px;min-width:0}
+.grid{display:grid;grid-template-columns:1.04fr 1fr;gap:16px;margin-top:18px}
+button,select{padding:10px;border:1px solid #bec7c7;background:white;color:inherit;border-radius:7px;cursor:pointer}#export{color:var(--ink)}button:hover,select:hover{border-color:#29393c}button.dark{background:var(--ink);color:white;border-color:var(--ink)}
+.matrix{display:grid;grid-template-columns:1.3fr repeat(4,1fr);gap:6px;align-items:center;font-size:13px;margin-top:14px}.matrix button{border:none;min-height:35px;padding:5px}.matrix button.active{outline:2px solid var(--ink);outline-offset:1px}.matrix span{text-align:center;font-size:12px}
+.matrix b{white-space:nowrap;font:600 13px monospace}.key{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.key small{font:12px monospace}
+.step{padding:14px 0;border-bottom:1px dashed var(--rule)}.step b{font-size:15px}.step p{margin-top:5px;color:#465359;font-size:14px;overflow-wrap:anywhere}
+code{display:block;overflow-wrap:anywhere;background:#f0f2ef;border-radius:5px;padding:12px;margin:16px 0 8px}
+.wide{overflow-x:auto;max-height:480px;margin-top:15px}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:13px}td,th{text-align:left;padding:9px;border-bottom:1px solid var(--rule)}th{background:#ebeee9;position:sticky;top:0}
+li{margin:9px 0}ul{padding-left:20px}.foot{padding-top:20px;font:12px monospace;color:#536166;overflow-wrap:anywhere}
+@media(max-width:800px){.grid,.hero{grid-template-columns:1fr}.hero{padding:25px 0;gap:21px}.art{min-height:245px}.metrics{grid-template-columns:1fr 1fr}.metrics div:nth-child(3){border:none;padding-left:0}.box{padding:13px}.matrix{gap:4px}.matrix span{font-size:10px}.matrix b{font-size:11px}.row{gap:10px}.label{font-size:10px}nav{gap:14px}}
+/*STYLE*/
+</style>
+<!--WELCOME-->
+<header id="morning"><div><a class="word" href="PAGE_HOME"><img src="PIP_ASSET" alt="" width="38" height="38">Encore</a>
+<nav><a href="#lab">Replay lab</a><a href="#review">Review</a><a href="#log">Run log</a></nav><button id="export">Export evidence ↓</button></div></header>
+<main>
+<div class="hero"><div><div class="row"><span class="label" id="date"></span><span class="tag" id="status"></span></div>
+<h1 id="headline"></h1><p id="summary"></p></div><div class="art" id="art"></div></div>
+<div class="metrics" id="metrics"></div>
+<div class="signature" id="handoff"><img src="PIP_ASSET" width="46" height="46" alt="">
+<div><b id="opening"></b><br><span id="brief"></span></div>
+<button id="copyNote">Copy handoff</button></div><div class="copynote" id="noteText"></div>
+<section id="lab"><div class="row spread"><h2 id="labTitle">Replay lab</h2><select id="count" aria-label="Number of orders"><option value="1">One purchase</option><option value="2">Two purchases · same fan</option></select></div>
+<div class="grid"><div class="box"><div class="label">Start → Resume &nbsp; / &nbsp; Interruption point</div><div class="matrix" id="matrix"></div><div class="key" id="legend"></div></div>
+<div class="box" id="trace" aria-live="polite"></div></div></section>
+<section id="review"><h2>Morning handoff</h2><div class="grid"><div class="box" id="attempts"></div><div class="box" id="reasons"></div></div></section>
+<section id="log"><div class="row spread"><h2>Run log</h2><select aria-label="Event filter" id="filter"><option value="all">All events</option><option value="case">Experiments</option><option value="omega">Checkpoints</option><option value="tirion">Tirion</option><option value="fail">Failed cases</option></select></div>
+<div class="wide"><table><thead><tr><th>UTC</th><th>PID</th><th>Event</th><th>Record</th></tr></thead><tbody id="events"></tbody></table></div></section>
+<div class="foot" id="footer"></div>
+</main>
+<!--START-->
+<script>
+const d=/*DATA*/;
+const $=id=>document.getElementById(id)
+const esc=x=>String(x??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))
+const {rows,events,config,decision}=d
+const run=events[0].run || 'unknown'
+const witness=rows.find(r=>r.id===decision.baseline.witness)||rows[0]
+const keys={A:config.A,B:config.B,P:d.repair?.policy,R:d.revision?.policy}
+const names={A:'Baseline',B:'Candidate',P:'Fix 1',R:'Fix 2'}
+const score=s=>s.tested-s.failed+' / '+s.tested
+const final=decision.revised.tested?decision.revised:decision.patch
+const heroRows=witness.after.filter(t=>witness.after.filter(a=>a.purchase===t.purchase).length>1)
+const heroTickets=heroRows.length?heroRows:witness.after
+$('date').textContent='Pip’s morning report  /  '+events[0].at.slice(0,10)
+$('status').textContent=decision.status
+$('headline').textContent=witness.issues.includes('duplicate')&&witness.orders.length===1?'One order. Two tickets.':decision.baseline.failed?'Ticket contract broken.':'All ticket tests passed.'
+$('summary').textContent=decision.baseline.failed+' of '+decision.baseline.tested+' baseline and candidate cases failed. '+(final.tested?'The latest suggestion passed '+score(final)+' independent checks. ':'')+'SonarQube gate: '+d.gate.status.toLowerCase()+'.'
+$('art').innerHTML=heroTickets.slice(0,2).map(t=>'<div class="ticket"><div class="face"><div class="label">ENCORE / ADMIT ONE</div><strong>'+esc(t.purchase)+'</strong><div class="barcode"></div></div><div class="stub"><b>NO. '+String(t.serial).padStart(4,'0')+'</b></div></div>').join('')+'<small>ISSUER LEDGER  /  '+esc(witness.id)+'</small>'
+$('metrics').innerHTML=[['Experiments',rows.length],['Worker interruptions',rows.filter(r=>r.first.exit==='SIGKILL').length],['Omega checkpoints',events.filter(e=>e.kind==='omega.checkpoint').length],['Restarts',events.filter(e=>e.kind==='resume').length]].map(([k,v])=>'<div><span class="label muted">'+k+'</span><strong>'+v+'</strong></div>').join('')
+$('status').classList.add(decision.status==='HOLD'?'fail':'pass')
+const stops=['none','received','issued','acked']
+const line=(title,body)=>'<div class="step"><b>'+esc(title)+'</b><p>'+esc(body)+'</p></div>'
+const flag=ok=>ok?'pass':'fail'
+function select(r){
+  $('count').value=r.count
+  const set=rows.filter(a=>a.count===r.count)
+  $('matrix').innerHTML='<b>Release</b><span>None</span><span>Received</span><span>Issued</span><span>Acked</span>'
+  for(const pair of new Set(set.map(a=>a.pair))){
+    const label=document.createElement('b')
+    label.textContent=pair[0]+' → '+pair[1]
+    $('matrix').append(label)
+    for(const stop of stops){
+      const item=set.find(a=>a.pair===pair&&a.stop===stop)
+      const btn=document.createElement('button')
+      btn.textContent=item.ok?'Pass':'Fail'
+      btn.setAttribute('aria-pressed',String(item===r))
+      btn.className=flag(item.ok)+(item===r?' active':'')
+      btn.setAttribute('aria-label',pair+' '+stop+' '+btn.textContent)
+      btn.onclick=()=>select(item)
+      $('matrix').append(btn)
+    }
+  }
+  const ids=list=>list.map(t=>t.purchase+' #'+t.serial+' ('+t.key+')').join(' · ')||'No tickets'
+  const cmd=document.getElementById('welcome')?'node replay.js '+r.id:'node encore.js --run '+run+' --replay '+r.id
+  $('trace').innerHTML='<div class="row spread"><b>'+esc(r.id)+'</b><span class="tag '+flag(r.ok)+'">'+esc(r.ok?'PASS':r.issues.join(', '))+'</span></div>'+
+    line('01  /  '+names[r.pair[0]]+' · PID '+r.first.pid,r.orders.join(' + '))+
+    line('02  /  '+(r.stop==='none'?'Normal exit':'SIGKILL after '+r.stop),ids(r.before))+
+    line('03  /  '+names[r.pair[1]]+' · PID '+r.second.pid,ids(r.after))+
+    line('04  /  Ledger check',r.orders.length+' expected · '+r.after.length+' issued · '+r.pending+' pending')+
+    '<code>'+esc(cmd)+'</code><button class="dark" id="copy">Copy replay command</button>'
+  $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(cmd);$('copy').textContent='Copied'}catch{$('copy').textContent='Select the command above'}}
+}
+$('count').onchange=()=>select(rows.find(r=>r.count===Number($('count').value)&&!r.ok)||rows.find(r=>r.count===Number($('count').value)))
+$('legend').innerHTML=Object.entries(keys).filter(([,v])=>v).map(([k,v])=>'<small>'+k+' '+names[k]+' · '+esc(v.key.join(' + '))+'</small>').join('')
+if(config.stress){
+  $('labTitle').textContent='Replay lab · interrupt job '+(witness.slot+1)
+  for(const o of $('count').options)o.textContent=(Number(o.value)+witness.depth)+' orders · same fan'
+}
+select(witness)
+$('attempts').innerHTML='<div class="label">Tirion / verification</div>'+line('Original release',score(decision.baseline)+' passed. Failing directions: '+(decision.baseline.pairs||'none'))+
+  [[d.repair,decision.patch],[d.revision,decision.revised]].map(([attempt,s],i)=>attempt?line('Attempt '+(i+1)+' · '+(attempt.policy?.key.join(' + ')||'blocked'),attempt.reason||score(s)+' passed. Failing directions: '+(s.pairs||'none')+'. '+attempt.session):'').join('')
+$('reasons').innerHTML='<div class="label">Maintainer decision / '+esc(decision.status)+'</div><ul>'+decision.reasons.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'+line('SonarQube · '+d.gate.status,d.gate.reason||d.gate.analysis||'No matching analysis')+line('Next action',final.tested&&!final.failed?'Review the latest policy in an isolated branch. Check pre-existing duplicates separately.':'Review the failure ledger before changing the worker.')
+function log(){
+  const f=$('filter').value
+  $('events').innerHTML=events.filter(e=>f==='all'||e.kind.startsWith(f)||(f==='fail'&&e.ok===false)).map(({at,pid,kind,...rest})=>'<tr><td>'+esc(at.slice(11,23))+'</td><td>'+pid+'</td><td>'+esc(kind)+'</td><td class="mono">'+esc(JSON.stringify(rest))+'</td></tr>').join('')
+}
+$('filter').onchange=log;log()
+$('footer').textContent=run+'  /  '+events[0].at+' → '+events.at(-1).at+'  /  '+(config.revision||'Unpinned workspace')+'  /  Local ticketing fixture'
+$('export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:'application/json'}));a.download='encore-'+run+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+async function copyText(text,button){
+  try{
+    await navigator.clipboard.writeText(text)
+    button.textContent='Copied'
+  }catch{
+    const note=$('noteText')
+    note.style.display='block'
+    note.textContent=text
+    const range=document.createRange()
+    range.selectNodeContents(note)
+    window.getSelection().removeAllRanges()
+    window.getSelection().addRange(range)
+    note.scrollIntoView({block:'nearest'})
+    button.textContent='Text selected'
+  }
+}
+const repaired=final.tested>0&&final.failed===0
+$('opening').textContent=decision.status==='HOLD'?'Good morning. I’d hold this release.':'Good morning. Ready for your review.'
+const finding=decision.baseline.failed?('I found '+decision.baseline.failed+' failing cases in the original release checks. '):'The original ticket checks passed. '
+const advice=repaired?'The latest fix passed all '+final.tested+' local checks. Review the patch before merging. ':final.tested?'The proposed fix still failed '+final.failed+' checks. Start with '+final.witness+'. ':''
+const quality=d.gate.status==='OK'?'The recorded gate passed for the analyzed revision.':'The recorded SonarQube result is '+d.gate.status.toLowerCase()+'.'
+$('brief').textContent=finding+advice+quality
+$('copyNote').onclick=()=>copyText(['Encore / '+decision.status+' / '+run,$('opening').textContent,$('brief').textContent,'Tests: '+rows.length+' · '+events[0].at.slice(0,10),'— Pip, Encore’s night operator'].join('\n'),$('copyNote'))
+/*STORY*/
+</script></html>

@@ -1,0 +1,21 @@
+
+> encore-nightshift@0.1.0 test
+> node --test test/*.test.js
+
+✔ control groups recover with the original serial (208.116847ms)
+✔ transition is unsafe only between issue and acknowledgement (414.172822ms)
+✔ customer-level dedup loses a legitimate order (90.042296ms)
+✔ alias registry preserves both identities and legitimate orders (538.202483ms)
+✔ reject unknown or repeated fields (0.790415ms)
+✔ plans give unique receipt identities (1.79211ms)
+✔ gate rejects missing, stale or racing analyses (1.487812ms)
+✔ a later death does not duplicate the completed prefix of a queue (118.722295ms)
+✔ the real Omega checkpoint survives coordinator death (12417.339741ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13938.000853

@@ -1,0 +1,5 @@
+
+> encore-nightshift@0.1.0 lint
+> eslint *.js test/*.js
+
+Exit code 0

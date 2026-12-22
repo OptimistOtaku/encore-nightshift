@@ -1,0 +1,61 @@
+{"ms":5519,"stdout":"{\"at\":\"2026-12-22T12:18:07.696Z\",\"pid\":51694,\"kind\":\"start\",\"run\":\"judge-1797941882230\",\"completed\":0,\"config\":{\"A\":{\"key\":[\"purchase\"],\"prefix\":\"ticket/\"},\"B\":{\"key\":[\"job\"],\"prefix\":\"ticket/\"},\"seed\":101,\"stress\":false,\"ai\":false,\"repair\":false,\"project\":null,\"revision\":\"cac36c3a824ba31bf05ee8364fca913d4ba193ec\"}}"}
+{"ms":5720,"stdout":"{\"at\":\"2026-12-22T12:18:07.895Z\",\"pid\":51694,\"kind\":\"omega.checkpoint\",\"step\":0,\"phase\":\"after_superstep\",\"next\":[\"quality\"],\"workflow\":\"workflow_run_44b6ff2e-2d26-4652-bd09-e4e6a38049a3\"}"}
+{"ms":6113,"stdout":"{\"at\":\"2026-12-22T12:18:08.291Z\",\"pid\":51694,\"kind\":\"sonar\",\"status\":\"UNVERIFIED\",\"reason\":\"No SonarCloud project or clean Git revision\"}"}
+{"ms":6128,"stdout":"{\"at\":\"2026-12-22T12:18:08.305Z\",\"pid\":51694,\"kind\":\"omega.checkpoint\",\"step\":1,\"phase\":\"after_superstep\",\"next\":[\"examine\"],\"workflow\":\"workflow_run_44b6ff2e-2d26-4652-bd09-e4e6a38049a3\"}"}
+{"ms":6203,"stdout":"{\"at\":\"2026-12-22T12:18:08.368Z\",\"pid\":51694,\"kind\":\"handoff\",\"from\":\"plan\",\"to\":\"examiner\",\"priority\":\"\"}"}
+{"ms":6607,"stdout":"{\"at\":\"2026-12-22T12:18:08.787Z\",\"pid\":51694,\"kind\":\"case\",\"id\":\"101-AA-none-1\",\"ok\":true,\"issues\":[],\"exit\":0}"}
+{"ms":7096,"stdout":"{\"at\":\"2026-12-22T12:18:09.276Z\",\"pid\":51694,\"kind\":\"case\",\"id\":\"101-AA-none-2\",\"ok\":true,\"issues\":[],\"exit\":0}"}
+{"ms":7623,"stdout":"{\"at\":\"2026-12-22T12:18:09.803Z\",\"pid\":51694,\"kind\":\"case\",\"id\":\"101-AA-received-1\",\"ok\":true,\"issues\":[],\"exit\":\"SIGKILL\"}"}
+{"ms":7892,"stdout":"{\"at\":\"2026-12-22T12:18:10.006Z\",\"pid\":51694,\"kind\":\"case\",\"id\":\"101-AA-received-2\",\"ok\":true,\"issues\":[],\"exit\":\"SIGKILL\"}"}
+{"ms":8192,"stdout":"{\"at\":\"2026-12-22T12:18:10.371Z\",\"pid\":51694,\"kind\":\"case\",\"id\":\"101-AA-issued-1\",\"ok\":true,\"issues\":[],\"exit\":\"SIGKILL\"}"}
+{"ms":8521,"stdout":"{\"at\":\"2026-12-22T12:18:10.701Z\",\"pid\":51694,\"kind\":\"case\",\"id\":\"101-AA-issued-2\",\"ok\":true,\"issues\":[],\"exit\":\"SIGKILL\"}"}
+{"ms":8934,"stdout":"{\"at\":\"2026-12-22T12:18:11.113Z\",\"pid\":51694,\"kind\":\"case\",\"id\":\"101-AA-acked-1\",\"ok\":true,\"issues\":[],\"exit\":\"SIGKILL\"}"}
+{"ms":15130,"stdout":"{\"at\":\"2026-12-22T12:18:17.308Z\",\"pid\":51978,\"kind\":\"resume\",\"run\":\"judge-1797941882230\",\"completed\":7,\"config\":{\"A\":{\"key\":[\"purchase\"],\"prefix\":\"ticket/\"},\"B\":{\"key\":[\"job\"],\"prefix\":\"ticket/\"},\"seed\":101,\"stress\":false,\"ai\":false,\"repair\":false,\"project\":null,\"revision\":\"cac36c3a824ba31bf05ee8364fca913d4ba193ec\"}}"}
+{"ms":15621,"stdout":"{\"at\":\"2026-12-22T12:18:17.800Z\",\"pid\":51978,\"kind\":\"handoff\",\"from\":\"plan\",\"to\":\"examiner\",\"priority\":\"\"}"}
+{"ms":16021,"stdout":"{\"at\":\"2026-12-22T12:18:18.201Z\",\"pid\":51978,\"kind\":\"case\",\"id\":\"101-AA-acked-2\",\"ok\":true,\"issues\":[],\"exit\":\"SIGKILL\"}"}
+{"ms":16339,"stdout":"{\"at\":\"2026-12-22T12:18:18.511Z\",\"pid\":51978,\"kind\":\"case\",\"id\":\"101-BB-none-1\",\"ok\":true,\"issues\":[],\"exit\":0}"}
+{"ms":16742,"stdout":"{\"at\":\"2026-12-22T12:18:18.918Z\",\"pid\":51978,\"kind\":\"case\",\"id\":\"101-BB-none-2\",\"ok\":true,\"issues\":[],\"exit\":0}"}
+{"ms":17033,"stdout":"{\"at\":\"2026-12-22T12:18:19.213Z\",\"pid\":51978,\"kind\":\"case\",\"id\":\"101-BB-received-1\",\"ok\":true,\"issues\":[],\"exit\":\"SIGKILL\"}"}
+{"ms":17450,"stdout":"{\"at\":\"2026-12-22T12:18:19.621Z\",\"pid\":51978,\"kind\":\"case\",\"id\":\"101-BB-received-2\",\"ok\":true,\"issues\":[],\"exit\":\"SIGKILL\"}"}
+{"ms":17614,"stdout":"{\"at\":\"2026-12-22T12:18:19.794Z\",\"pid\":51978,\"kind\":\"case\",\"id\":\"101-BB-issued-1\",\"ok\":true,\"issues\":[],\"exit\":\"SIGKILL\"}"}
+{"ms":17748,"stdout":"{\"at\":\"2026-12-22T12:18:19.928Z\",\"pid\":51978,\"kind\":\"case\",\"id\":\"101-BB-issued-2\",\"ok\":true,\"issues\":[],\"exit\":\"SIGKILL\"}"}
+{"ms":17904,"stdout":"{\"at\":\"2026-12-22T12:18:20.084Z\",\"pid\":51978,\"kind\":\"case\",\"id\":\"101-BB-acked-1\",\"ok\":true,\"issues\":[],\"exit\":\"SIGKILL\"}"}
+{"ms":18086,"stdout":"{\"at\":\"2026-12-22T12:18:20.243Z\",\"pid\":51978,\"kind\":\"case\",\"id\":\"101-BB-acked-2\",\"ok\":true,\"issues\":[],\"exit\":\"SIGKILL\"}"}
+{"ms":18210,"stdout":"{\"at\":\"2026-12-22T12:18:20.391Z\",\"pid\":51978,\"kind\":\"case\",\"id\":\"101-AB-none-1\",\"ok\":true,\"issues\":[],\"exit\":0}"}
+{"ms":18392,"stdout":"{\"at\":\"2026-12-22T12:18:20.572Z\",\"pid\":51978,\"kind\":\"case\",\"id\":\"101-AB-none-2\",\"ok\":true,\"issues\":[],\"exit\":0}"}
+{"ms":18552,"stdout":"{\"at\":\"2026-12-22T12:18:20.732Z\",\"pid\":51978,\"kind\":\"case\",\"id\":\"101-AB-received-1\",\"ok\":true,\"issues\":[],\"exit\":\"SIGKILL\"}"}
+{"ms":18706,"stdout":"{\"at\":\"2026-12-22T12:18:20.886Z\",\"pid\":51978,\"kind\":\"case\",\"id\":\"101-AB-received-2\",\"ok\":true,\"issues\":[],\"exit\":\"SIGKILL\"}"}
+{"ms":18897,"stdout":"{\"at\":\"2026-12-22T12:18:21.077Z\",\"pid\":51978,\"kind\":\"case\",\"id\":\"101-AB-issued-1\",\"ok\":false,\"issues\":[\"duplicate\"],\"exit\":\"SIGKILL\"}"}
+{"ms":19099,"stdout":"{\"at\":\"2026-12-22T12:18:21.276Z\",\"pid\":51978,\"kind\":\"case\",\"id\":\"101-AB-issued-2\",\"ok\":false,\"issues\":[\"duplicate\"],\"exit\":\"SIGKILL\"}"}
+{"ms":19260,"stdout":"{\"at\":\"2026-12-22T12:18:21.440Z\",\"pid\":51978,\"kind\":\"case\",\"id\":\"101-AB-acked-1\",\"ok\":true,\"issues\":[],\"exit\":\"SIGKILL\"}"}
+{"ms":19622,"stdout":"{\"at\":\"2026-12-22T12:18:21.793Z\",\"pid\":51978,\"kind\":\"case\",\"id\":\"101-AB-acked-2\",\"ok\":true,\"issues\":[],\"exit\":\"SIGKILL\"}"}
+{"ms":19802,"stdout":"{\"at\":\"2026-12-22T12:18:21.981Z\",\"pid\":51978,\"kind\":\"case\",\"id\":\"101-BA-none-1\",\"ok\":true,\"issues\":[],\"exit\":0}"}
+{"ms":19949,"stdout":"{\"at\":\"2026-12-22T12:18:22.129Z\",\"pid\":51978,\"kind\":\"case\",\"id\":\"101-BA-none-2\",\"ok\":true,\"issues\":[],\"exit\":0}"}
+{"ms":20131,"stdout":"{\"at\":\"2026-12-22T12:18:22.312Z\",\"pid\":51978,\"kind\":\"case\",\"id\":\"101-BA-received-1\",\"ok\":true,\"issues\":[],\"exit\":\"SIGKILL\"}"}
+{"ms":20346,"stdout":"{\"at\":\"2026-12-22T12:18:22.526Z\",\"pid\":51978,\"kind\":\"case\",\"id\":\"101-BA-received-2\",\"ok\":true,\"issues\":[],\"exit\":\"SIGKILL\"}"}
+{"ms":20542,"stdout":"{\"at\":\"2026-12-22T12:18:22.722Z\",\"pid\":51978,\"kind\":\"case\",\"id\":\"101-BA-issued-1\",\"ok\":false,\"issues\":[\"duplicate\"],\"exit\":\"SIGKILL\"}"}
+{"ms":20850,"stdout":"{\"at\":\"2026-12-22T12:18:23.030Z\",\"pid\":51978,\"kind\":\"case\",\"id\":\"101-BA-issued-2\",\"ok\":false,\"issues\":[\"duplicate\"],\"exit\":\"SIGKILL\"}"}
+{"ms":21151,"stdout":"{\"at\":\"2026-12-22T12:18:23.332Z\",\"pid\":51978,\"kind\":\"case\",\"id\":\"101-BA-acked-1\",\"ok\":true,\"issues\":[],\"exit\":\"SIGKILL\"}"}
+{"ms":21360,"stdout":"{\"at\":\"2026-12-22T12:18:23.539Z\",\"pid\":51978,\"kind\":\"case\",\"id\":\"101-BA-acked-2\",\"ok\":true,\"issues\":[],\"exit\":\"SIGKILL\"}"}
+{"ms":21370,"stdout":"{\"at\":\"2026-12-22T12:18:23.541Z\",\"pid\":51978,\"kind\":\"sweep\",\"patched\":false,\"reused\":7,\"planned\":32}"}
+{"ms":21724,"stdout":"{\"at\":\"2026-12-22T12:18:23.886Z\",\"pid\":51978,\"kind\":\"omega.checkpoint\",\"step\":2,\"phase\":\"after_superstep\",\"next\":[\"resolve\"],\"workflow\":\"workflow_run_c2626a28-504c-4638-9ee1-84ba244c7e4f\"}"}
+{"ms":21732,"stdout":"{\"at\":\"2026-12-22T12:18:23.912Z\",\"pid\":51978,\"kind\":\"handoff\",\"from\":\"examiner\",\"to\":\"repair\",\"advice\":\"\"}"}
+{"ms":21793,"stdout":"{\"at\":\"2026-12-22T12:18:23.973Z\",\"pid\":51978,\"kind\":\"omega.checkpoint\",\"step\":3,\"phase\":\"after_superstep\",\"next\":[\"verify\"],\"workflow\":\"workflow_run_c2626a28-504c-4638-9ee1-84ba244c7e4f\"}"}
+{"ms":21835,"stdout":"{\"at\":\"2026-12-22T12:18:24.012Z\",\"pid\":51978,\"kind\":\"omega.checkpoint\",\"step\":4,\"phase\":\"after_superstep\",\"next\":[\"revise\"],\"workflow\":\"workflow_run_c2626a28-504c-4638-9ee1-84ba244c7e4f\"}"}
+{"ms":21862,"stdout":"{\"at\":\"2026-12-22T12:18:24.039Z\",\"pid\":51978,\"kind\":\"omega.checkpoint\",\"step\":5,\"phase\":\"after_superstep\",\"next\":[\"certify\"],\"workflow\":\"workflow_run_c2626a28-504c-4638-9ee1-84ba244c7e4f\"}"}
+{"ms":21898,"stdout":"{\"at\":\"2026-12-22T12:18:24.075Z\",\"pid\":51978,\"kind\":\"decision\",\"status\":\"HOLD\",\"reasons\":[\"The proposed release violates the ticket contract.\",\"Current main quality gate is unverified or failed.\"],\"baseline\":{\"tested\":32,\"failed\":4,\"witness\":\"101-AB-issued-1\",\"issues\":\"duplicate\",\"pairs\":\"AB,BA\"},\"patch\":{\"tested\":0,\"failed\":0,\"witness\":\"none\",\"issues\":\"none\",\"pairs\":\"\"},\"revised\":{\"tested\":0,\"failed\":0,\"witness\":\"none\",\"issues\":\"none\",\"pairs\":\"\"}}"}
+{"ms":21914,"stdout":"{\"at\":\"2026-12-22T12:18:24.091Z\",\"pid\":51978,\"kind\":\"omega.checkpoint\",\"step\":6,\"phase\":\"after_superstep\",\"next\":[\"final\"],\"workflow\":\"workflow_run_c2626a28-504c-4638-9ee1-84ba244c7e4f\"}"}
+{"ms":21923,"stdout":"{\"at\":\"2026-12-22T12:18:24.102Z\",\"pid\":51978,\"kind\":\"omega.checkpoint\",\"step\":7,\"phase\":\"after_superstep\",\"next\":[],\"workflow\":\"workflow_run_c2626a28-504c-4638-9ee1-84ba244c7e4f\"}"}
+{"ms":21927,"stdout":"{\"at\":\"2026-12-22T12:18:24.106Z\",\"pid\":51978,\"kind\":\"omega.checkpoint\",\"step\":7,\"phase\":\"finished\",\"next\":[],\"workflow\":\"workflow_run_c2626a28-504c-4638-9ee1-84ba244c7e4f\"}"}
+{"ms":21938,"stdout":"Open runs/judge-1797941882230/report.html"}
+{"ms":22117,"stdout":"{"}
+{"ms":22117,"stdout":"  run: 'judge-1797941882230',"}
+{"ms":22117,"stdout":"  killed: 51694,"}
+{"ms":22118,"stdout":"  restarted: 51978,"}
+{"ms":22118,"stdout":"  signal: 'SIGKILL',"}
+{"ms":22118,"stdout":"  savedStep: 1,"}
+{"ms":22118,"stdout":"  preserved: 7,"}
+{"ms":22118,"stdout":"  completed: 32,"}
+{"ms":22118,"stdout":"  repeated: 0,"}
+{"ms":22118,"stdout":"  verifiedAt: '2026-12-22T12:18:24.295Z'"}
+{"ms":22118,"stdout":"}"}

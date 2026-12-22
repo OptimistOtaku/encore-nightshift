@@ -1,0 +1,5 @@
+--- a/releases/queue.json
++++ b/releases/queue.json
+@@ -1,1 +1,1 @@
+-{"key":["job"],"prefix":"ticket/"}
++{"key":["purchase","job"],"prefix":"ticket/"}
