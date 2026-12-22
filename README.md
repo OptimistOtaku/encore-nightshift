@@ -12,6 +12,8 @@ Meet Pip, the night owl who hands you the evidence. Encore checks what happens w
 
 [Watch the one-minute launch film](media/Encore-Launch.mp4) · [Captions](media/Encore-Launch.srt)
 
+[Watch the 2m 12s demo](media/Encore-Demo.mp4) · [Demo captions](media/Encore-Demo.srt)
+
 ## A case you can check
 
 One purchase produced two tickets. The first repair protected old orders but failed rollback. The second kept both identifiers and passed 40 local checks. The report still says **HOLD**. The original release failed, and the latest suggestion needs its own quality analysis.
