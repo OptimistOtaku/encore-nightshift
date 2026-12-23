@@ -119,7 +119,7 @@ function summarize(rows) {
     failed: failed.length,
     witness: failed[0]?.id ?? 'none',
     issues: failed[0]?.issues.join(',') ?? 'none',
-    pairs: [...new Set(failed.map((r) => r.pair))].sort().join(','),
+    pairs: [...new Set(failed.map((r) => r.pair))].sort((a, b) => a.localeCompare(b)).join(','),
   }
 }
 function repair(store, config, note) {

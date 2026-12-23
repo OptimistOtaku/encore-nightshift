@@ -115,7 +115,7 @@ export async function sonar(project, revision, request = fetch) {
     const issues = await read('issues/search', {
       componentKeys: project,
       resolved: false,
-      ps: 20,
+      ps: 100,
     })
     if ((await latest())?.key !== analysis.key)
       return { status: 'STALE', revision }
@@ -124,7 +124,9 @@ export async function sonar(project, revision, request = fetch) {
       revision,
       analysis: analysis.key,
       project,
-      issues: issues.issues.map(({ rule, line, component }) => ({
+      issues: issues.issues.map(({ rule, line, component, severity, message }) => ({
+        severity,
+        message,
         rule,
         line,
         component,

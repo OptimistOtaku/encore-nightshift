@@ -56,7 +56,7 @@ jobs:
               '. Import the repository with automatic analysis enabled, then rerun Quality.')
       - name: Scan and require a passing quality gate
         if: (vars.SONAR_ORG != '' || vars.SONAR_PROJECT != '') && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
-        uses: SonarSource/sonarqube-scan-action@v6
+        uses: SonarSource/sonarqube-scan-action@fd88b7d7ccbaefd23d8f36f73b59db7a3d246602 # v6
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
         with:

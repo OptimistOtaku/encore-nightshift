@@ -24,14 +24,13 @@ export function policy(value) {
 export const loadPolicy = (file) =>
   policy(JSON.parse(readFileSync(file, 'utf8')))
 export function plan(seed, patched = false) {
-  const pairs = patched
-    ? ['AP', 'PA', 'PP', 'BP', 'PB']
-    : ['AA', 'BB', 'AB', 'BA']
-  if (patched === 'R')
-    for (let i = 0; i < pairs.length; i++)
-      pairs[i] = pairs[i].replaceAll('P', 'R')
+  const transitions = new Map([
+    [false, ['AA', 'BB', 'AB', 'BA']],
+    [true, ['AP', 'PA', 'PP', 'BP', 'PB']],
+    ['R', ['AR', 'RA', 'RR', 'BR', 'RB']],
+  ]).get(patched)
   const cases = []
-  for (const pair of pairs)
+  for (const pair of transitions)
     for (const stop of ['none', 'received', 'issued', 'acked'])
       for (const count of [1, 2])
         cases.push({

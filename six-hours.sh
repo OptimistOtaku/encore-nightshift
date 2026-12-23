@@ -3,11 +3,11 @@ set -euo pipefail
 cd "$(dirname "$0")"
 name="shift-$(date -u +%Y%m%d-%H%M%S)"
 export ENCORE_TIRION="${ENCORE_TIRION:-$(command -v tirion || true)}"
-test -x "$ENCORE_TIRION" || { echo 'Install Tirion CLI first.'; exit 1; }
-test -f "${ENCORE_MODEL:-}" || { echo 'Set ENCORE_MODEL to the absolute path to Qwen3 0.6B Q8 GGUF.'; exit 1; }
+[[ -x "$ENCORE_TIRION" ]] || { echo 'Install Tirion CLI first.'; exit 1; }
+[[ -f "${ENCORE_MODEL:-}" ]] || { echo 'Set ENCORE_MODEL to the absolute path to Qwen3 0.6B Q8 GGUF.'; exit 1; }
 node -e 'if(+process.versions.node.split(".")[0]<24) throw Error("Node 24+ required")'
 command -v zip >/dev/null
-if ! test -d node_modules; then npm ci --ignore-scripts; fi
+if [[ ! -d node_modules ]]; then npm ci --ignore-scripts; fi
 mkdir -p runs
 echo "Monitoring file: runs/$name/summary.json"
 bash local.sh night --name "$name" --minutes 366 >"runs/$name.log" 2>&1
