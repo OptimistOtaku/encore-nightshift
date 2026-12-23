@@ -1,6 +1,7 @@
 1
 00:00:00,200 --> 00:00:03,313
-Would you trust an AI team to work while you sleep?
+Would you trust an AI team
+to work while you sleep?
 
 2
 00:00:04,200 --> 00:00:05,464
@@ -16,121 +17,164 @@ Then, the worker dies.
 
 5
 00:00:12,060 --> 00:00:15,101
-The next release picks up the job. And prints another.
+The next release picks up the job.
+And prints another.
 
 6
 00:00:16,040 --> 00:00:19,419
-Both versions passed alone. Together? Two tickets.
+Both versions passed alone.
+Together? Two tickets.
 
 7
 00:00:20,120 --> 00:00:23,286
-So we built Encore with Tirion, to test the handoff.
+So we built Encore with Tirion,
+to test the handoff.
 
 8
 00:00:24,030 --> 00:00:27,850
-Omega runs the team. Every completed case gets a receipt.
+Omega runs the team.
+Every completed case gets a receipt.
 
 9
-00:00:28,120 --> 00:00:31,137
-Seven cases in, we killed Encore itself.
+00:00:28,080 --> 00:00:30,855
+On Kaggle, Encore ran for six hours straight.
 
 10
-00:00:32,080 --> 00:00:35,737
-New process. Same seven results. Nothing repeated.
+00:00:32,020 --> 00:00:35,717
+Over twenty thousand cases.
+One uninterrupted shift.
 
 11
 00:00:36,040 --> 00:00:39,579
-Tirion proposed a fix. Rolling back broke it again.
+Tirion proposed a fix.
+Rolling back broke it again.
 
 12
 00:00:40,150 --> 00:00:43,401
-The second fix linked both IDs to the same ticket.
+The second fix linked both
+IDs to the same ticket.
 
 13
 00:00:44,030 --> 00:00:47,441
-And if the same fan really buys twice? Two tickets.
+And if the same fan really
+buys twice? Two tickets.
 
 14
 00:00:48,050 --> 00:00:50,880
 Forty follow-up tests. Forty passes.
 
 15
-00:00:52,100 --> 00:00:55,820
-The cloud check? Still unverified. So we held the release.
+00:00:52,080 --> 00:00:55,361
+Across all six hours?
+Every revision check passed.
 
 16
-00:00:56,180 --> 00:00:59,795
-Try the failing case yourself. Two keys. One order.
+00:00:56,130 --> 00:00:59,420
+In the replay lab, pick a failure.
+Copy the command.
 
 17
-00:01:00,120 --> 00:01:03,538
-Replay the revision. This time, just one serial.
+00:01:00,130 --> 00:01:03,874
+Try the smaller example yourself.
+Two keys. One order.
 
 18
-00:01:04,160 --> 00:01:07,850
-Here's the Tirion build log. It wrote the worker and ledger,
+00:01:04,120 --> 00:01:07,538
+Replay the revision.
+This time, just one serial.
 
 19
-00:01:08,100 --> 00:01:11,435
-then the coordinator, the report, and recovery tests.
+00:01:08,160 --> 00:01:11,850
+Here's the Tirion build log.
+It wrote the worker and ledger,
 
 20
-00:01:12,070 --> 00:01:15,697
-Now watch the actual agent run, at four times speed.
+00:01:12,100 --> 00:01:15,435
+then the coordinator,
+the report, and recovery tests.
 
 21
-00:01:16,100 --> 00:01:19,800
-Omega hands the failure to Tirion. Watch the policy change.
+00:01:16,090 --> 00:01:19,245
+Here's the last batch on Kaggle,
+at twelve times speed.
 
 22
-00:01:20,070 --> 00:01:23,980
-The rollback failure triggers a second review. Both keys survive.
+00:01:20,100 --> 00:01:23,800
+Omega hands the failure to Tirion.
+Watch the policy change.
 
 23
-00:01:24,100 --> 00:01:26,915
-Here's a separate crash test, at real speed.
+00:01:24,070 --> 00:01:27,980
+The rollback failure triggers a
+second review. Both keys survive.
 
 24
-00:01:28,050 --> 00:01:31,305
-After case seven, the test kills the coordinator.
+00:01:28,100 --> 00:01:30,915
+Here's a separate crash test, at real speed.
 
 25
-00:01:32,120 --> 00:01:35,368
-The process is gone. The receipts are still on disk.
+00:01:32,050 --> 00:01:35,305
+After case seven,
+the test kills the coordinator.
 
 26
-00:01:36,120 --> 00:01:39,740
-A new process resumes. See that next case? Number eight.
+00:01:36,120 --> 00:01:39,368
+The process is gone.
+The receipts are still on disk.
 
 27
-00:01:40,050 --> 00:01:42,871
-All thirty-two finish. Zero repeats.
+00:01:40,120 --> 00:01:43,740
+A new process resumes.
+See that next case? Number eight.
 
 28
-00:01:44,180 --> 00:01:47,780
-Sonar's local rules caught five issues, including a slow regex.
+00:01:44,050 --> 00:01:46,871
+All thirty-two finish. Zero repeats.
 
 29
-00:01:48,070 --> 00:01:51,900
-After the fixes, zero. The cloud gate is a separate check.
+00:01:48,180 --> 00:01:51,780
+Sonar's local rules caught five
+issues, including a slow regex.
 
 30
-00:01:52,090 --> 00:01:55,960
-On the long run, each batch changes the queue or the point of failure.
+00:01:52,070 --> 00:01:55,703
+We fixed them. Later,
+SonarQube Cloud passed the build.
 
 31
-00:01:56,160 --> 00:01:59,702
-Every batch leaves timestamps and a case you can replay.
+00:01:56,050 --> 00:01:59,672
+Omega checked the exact commit.
+Zero open issues.
 
 32
-00:02:00,080 --> 00:02:03,161
-In the morning, choose a failure. Copy the command.
+00:02:00,090 --> 00:02:02,928
+But a green build can't tell
+you who got two tickets.
 
 33
-00:02:04,100 --> 00:02:07,344
-Review the patch. The release decision stays with you.
+00:02:04,120 --> 00:02:06,974
+One command checks the entire six-hour run.
 
 34
-00:02:08,080 --> 00:02:11,649
+00:02:08,070 --> 00:02:11,649
+The first repair failed 736 times.
+
+35
+00:02:12,050 --> 00:02:14,796
+Pip's morning report takes
+you straight to the fix.
+
+36
+00:02:16,080 --> 00:02:19,368
+Remember ticket 13?
+This time, it's the only one.
+
+37
+00:02:20,100 --> 00:02:23,344
+Review the patch. The release
+decision stays with you.
+
+38
+00:02:24,080 --> 00:02:27,649
 Encore. Sleep on it. Wake up to proof.
 

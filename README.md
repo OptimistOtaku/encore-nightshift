@@ -10,9 +10,9 @@ Meet Pip, the night owl who hands you the evidence. Encore checks what happens w
 
 > “I found a bug. Then I found one in my fix.” — Pip
 
-[Watch the one-minute launch film](media/Encore-Launch.mp4) · [Captions](media/Encore-Launch.srt)
+[Watch the 2m 28s demo](https://raw.githubusercontent.com/OptimistOtaku/encore-nightshift/main/media/Encore-Demo.mp4) · [Demo captions](media/Encore-Demo.srt) · [One-minute launch film](media/Encore-Launch.mp4) · [Launch captions](media/Encore-Launch.srt)
 
-[Watch the 2m 12s demo](media/Encore-Demo.mp4) · [Demo captions](media/Encore-Demo.srt)
+Follow order `ORD-118312` through [the final Kaggle batch](runs/kaggle-v1/last-batch.json). The worker printed ticket 13 before it died. The next release printed 14 for the same purchase. The first repair made the same mistake on rollback. The revision found ticket 13.
 
 ## Six hours on Kaggle · 23 December 2026
 
@@ -50,11 +50,23 @@ The four replay commands use Node.js 24, a fresh SQLite database and the recorde
 
 The included audit is a short, controlled sample from revision `2ab56ef`. It is separate from the overnight campaign.
 
-The demo uses the archived local ticketing sample and switches to the Kaggle run at 1:52. Its build shots come from [Tirion edit records](evidence/tirion-edits.jsonl). A separate deterministic restart challenge has [timestamped standard output](evidence/short-recovery/stdout.jsonl) and [a recovery result](evidence/short-recovery/restart-proof.json). This second run completed 32 cases without the AI repair steps.
+## Inside the demo
+
+| Time | What you can check |
+| --- | --- |
+| 0:06 | [Ticket 13 and the duplicate](runs/kaggle-v1/README.md) in batch 184 |
+| 0:28 | [All 184 batches](runs/kaggle-v1/shift.jsonl) on one clock |
+| 0:56 | [Replay lab](index.html) and a smaller local example you can reproduce |
+| 1:08 | [Tirion CLI edits](evidence/tirion-edits.jsonl) and the [final Kaggle batch](runs/kaggle-v1/last-batch.json) at 12× speed |
+| 1:28 | Separate crash test at real speed with [timestamped output](evidence/short-recovery/stdout.jsonl) and [32 completed cases](evidence/short-recovery/restart-proof.json) |
+| 1:48 | Local SonarJS fixes followed by [Omega’s later SonarQube Cloud check on e3bd981](https://github.com/OptimistOtaku/encore-nightshift/actions/runs/51369907054) |
+| 2:04 | [Verify the archive](verify-shift.py), inspect the morning report and [review the patch](evidence/review.patch) |
+
+The separate crash test used no AI repair steps. The SonarQube Cloud check passed with zero open issues on the filmed GitHub commit. That check covers the repository. The proposed ticket policy still needs review.
 
 ## What if the fix crashes too?
 
-Open [Crash lab](index.html#third) and compare both directions, all three interruption points and one or two orders. The original 40 checks test pairs of releases. This [separate Omega rehearsal](evidence/retirement.json) takes the recorded Tirion revision and adds a third worker. If the worker linking the two IDs dies before writing the link, switching immediately can duplicate the ticket. Immediate retirement failed 4 of 12 cases. Checking pending aliases and letting the two-ID worker drain affected queues passed 12 of 12. This separate experiment was added after the recorded demo.
+Open [Crash lab](index.html#third) and compare both directions, all three interruption points and one or two orders. The original 40 checks test pairs of releases. This [separate Omega rehearsal](evidence/retirement.json) takes the recorded Tirion revision and adds a third worker. If the worker linking the two IDs dies before writing the link, switching immediately can duplicate the ticket. Immediate retirement failed 4 of 12 cases. Checking pending aliases and letting the two-ID worker drain affected queues passed 12 of 12.
 
 Run `npm run retire` to repeat the 24 experiments in temporary databases. To check a consistent, offline copy of an Encore issuer database without modifying it, run `node retire.js --database snapshot.db --target B`. Choose A for the opposite direction. CONTINUE means no pending alias conflict was detected in the snapshot. DRAIN means keep both keys active until the queue is clear. STOP requires manual reconciliation. Both blocking states exit with code 2. This is a snapshot check for the included schema. Pause new writes and recheck before any change.
 
