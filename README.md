@@ -14,6 +14,24 @@ Meet Pip, the night owl who hands you the evidence. Encore checks what happens w
 
 [Watch the 2m 12s demo](media/Encore-Demo.mp4) · [Demo captions](media/Encore-Demo.srt)
 
+## Six hours on Kaggle · 23 December 2026
+
+**One uninterrupted interval.** The supervisor recorded 6h 07m 25.432s. The first and last worker events span 6h 07m 22.531s, from 06:01:13.241 to 12:08:35.772 UTC. The largest gap between consecutive events was 9.555 seconds. The archive contains 24,840 events, 184 batches, 20,608 unique cases and 15,456 deliberate worker interruptions. The supervisor stayed up throughout. Earlier rehearsals are excluded.
+
+| Stage | Cases | Failures |
+| --- | ---: | ---: |
+| Original releases | 5,888 | 736 |
+| First repair | 7,360 | 736 |
+| Revised policy | 7,360 | 0 |
+
+The first repair still duplicated tickets during a release transition. The revised policy preserved both identifiers in all modeled cases. **All 184 decisions were HOLD.** The original releases remain unsafe, the proposed change is unmerged and SonarQube Cloud was unverified during the run.
+
+[Summary](evidence/shift/summary.json) · [Timestamped log](evidence/shift/shift.jsonl) · [Original Kaggle archive](evidence/shift/Encore-proof.zip)
+
+Run `python3 verify-shift.py` with Python 3.9+ and Node 24 from this folder. It compares the published log with the archive and recomputes the case outcomes, timing and totals. This checks internal consistency. The archive is unsigned.
+
+Archive SHA-256 `8bc13f1e6c7cb31e2f31b8fc1ef98f64c5234faa6cd0a6afb4e74eeede2851bf`
+
 ## A case you can check
 
 One purchase produced two tickets. The first repair protected old orders but failed rollback. The second kept both identifiers and passed 40 local checks. The report still says **HOLD**. The original release failed, and the latest suggestion needs its own quality analysis.
@@ -30,9 +48,9 @@ One purchase produced two tickets. The first repair protected old orders but fai
 
 The four replay commands use Node.js 24, a fresh SQLite database and the recorded release policies. They work without installing a model. A reproduced failure prints FAIL for the worker behavior and exits successfully when it matches the archived record. Check the complete archive with `node verify.js evidence/audit.json`.
 
-The included audit is a short, controlled sample from revision `2ab56ef`. It is separate from the overnight campaign. The first campaign stopped after ten complete batches and does not establish six unattended hours.
+The included audit is a short, controlled sample from revision `2ab56ef`. It is separate from the overnight campaign.
 
-The film uses the archived local ticketing sample. Its build shots come from [Tirion edit records](evidence/tirion-edits.jsonl). A separate deterministic restart challenge has [timestamped standard output](evidence/short-recovery/stdout.jsonl) and [a recovery result](evidence/short-recovery/restart-proof.json). This second run completed 32 cases without the AI repair steps.
+The demo uses the archived local ticketing sample and switches to the Kaggle run at 1:52. Its build shots come from [Tirion edit records](evidence/tirion-edits.jsonl). A separate deterministic restart challenge has [timestamped standard output](evidence/short-recovery/stdout.jsonl) and [a recovery result](evidence/short-recovery/restart-proof.json). This second run completed 32 cases without the AI repair steps.
 
 ## What if the fix crashes too?
 

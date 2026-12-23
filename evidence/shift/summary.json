@@ -1,0 +1,14 @@
+{
+  "started": "2026-12-23T06:01:10.566Z",
+  "duration": 21960000,
+  "batches": 184,
+  "cases": 20608,
+  "failed": 1472,
+  "signals": 15456,
+  "successfulRevisions": 184,
+  "intervals": 1,
+  "continuousMs": 22045432,
+  "updated": "2026-12-23T12:08:35.999Z",
+  "status": "finished",
+  "latest": "phone-1183"
+}
