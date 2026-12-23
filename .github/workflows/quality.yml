@@ -40,7 +40,7 @@ jobs:
                 ...context.repo, ref, filter: 'latest', per_page: 100
               })
               const gates = data.check_runs.filter(check =>
-                check.app?.slug === 'sonarcloud' && check.head_sha === ref &&
+                ['sonarqubecloud', 'sonarcloud'].includes(check.app?.slug) && check.head_sha === ref &&
                 /^Sonar(Cloud|Qube Cloud)( Code Analysis)?$/i.test(check.name)
               )
               if (gates.length && gates.every(gate => gate.status === 'completed')) {
@@ -64,3 +64,35 @@ jobs:
             -Dsonar.organization=${{ vars.SONAR_ORG }}
             -Dsonar.projectKey=${{ vars.SONAR_PROJECT }}
             -Dsonar.qualitygate.wait=true
+      - name: Run Omega against the live main analysis
+        if: always() && !cancelled() && github.ref == 'refs/heads/main' && github.repository == 'OptimistOtaku/encore-nightshift'
+        env:
+          SONAR_PROJECT: OptimistOtaku_encore-nightshift
+        run: |
+          node encore.js --run cloud-review
+          node verify.js runs/cloud-review/evidence.json
+          node --input-type=module <<'JS'
+          import { readFileSync, appendFileSync } from 'node:fs'
+          import assert from 'node:assert/strict'
+          const {gate, decision} = JSON.parse(readFileSync('runs/cloud-review/evidence.json'))
+          const lines = [
+            '## Encore · Omega review',
+            'SonarQube Cloud gate: **' + gate.status + '**',
+            'Revision: ' + (gate.revision ?? 'unverified'),
+            'Open findings: ' + (gate.total ?? 'unavailable'),
+            'Ticket rollout: **' + decision.status + '**',
+            ...decision.reasons,
+          ]
+          appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join('\n\n') + '\n')
+          assert.equal(gate.revision, process.env.GITHUB_SHA)
+          assert.equal(gate.status, 'OK')
+          JS
+      - name: Keep the Omega decision and SonarQube receipts
+        if: always() && !cancelled() && github.ref == 'refs/heads/main' && hashFiles('runs/cloud-review/evidence.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: encore-cloud-review
+          path: |
+            runs/cloud-review/evidence.json
+            runs/cloud-review/events.jsonl
+            runs/cloud-review/report.html

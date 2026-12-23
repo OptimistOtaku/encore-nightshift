@@ -118,12 +118,16 @@ Each round uses a different backlog size or interruption position. The first que
 
 ## SonarQube Cloud and GitHub
 
+[Live SonarQube project](https://sonarcloud.io/project/overview?id=OptimistOtaku_encore-nightshift) · [Quality workflow and Omega reports](https://github.com/OptimistOtaku/encore-nightshift/actions/workflows/quality.yml)
+
+On main, the Quality workflow runs a separate Omega review against the live Cloud analysis. Open the run summary to compare the code quality gate with the rollout decision. The gate checks the repository. The rollout check asks whether the sample worker can safely resume an order. A green gate can still leave a duplicated ticket and a **HOLD**. The workflow archives the case receipts, event log and report as `encore-cloud-review`. This run is separate from the six-hour Kaggle experiment.
+
 Import the public repository in SonarQube Cloud and keep the default quality gate. Choose one analysis mode.
 
 - **Automatic analysis** · Enable the SonarQube Cloud GitHub app for this repository. Leave the two Actions variables below unset. Quality waits up to five minutes for the app’s successful analysis on the exact commit. A missing, skipped or failed check blocks the workflow. After the first import, rerun Quality if the original job timed out. The local LCOV report is separate in this mode.
 - **CI analysis** · Disable automatic analysis. Configure the SONAR_ORG and SONAR_PROJECT repository variables and a protected SONAR_TOKEN secret. The scanner sends LCOV and waits for the Cloud gate on main and same-repository PRs. Never expose credentials to untrusted fork code.
 
-For the runtime readback, export SONAR_PROJECT with the matching project key and optionally SONAR_TOKEN. The latest main analysis must match a clean local Git HEAD. The tool fetches the gate by analysis ID and up to 20 open issues and verifies analysis freshness again. Missing configuration or stale evidence blocks release review. A generated patch needs its own analysis. SonarJS lint uses Sonar's local JavaScript rules. It does not replace Cloud. The Cloud path has contract tests with controlled responses and still needs a live project.
+For the runtime readback, export SONAR_PROJECT with the matching project key and optionally SONAR_TOKEN. The latest main analysis must match a clean local Git HEAD. The tool fetches the gate by analysis ID and up to 20 open issues and verifies analysis freshness again. Missing configuration or stale evidence blocks release review. A generated patch needs its own analysis. SonarJS lint uses Sonar's local JavaScript rules. It does not replace Cloud. The contract tests use controlled responses. The main workflow queries the public project.
 
 ## Tools
 
