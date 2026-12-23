@@ -42,11 +42,14 @@ const state = existsSync(summary)
       successfulRevisions: 0,
       intervals: 0,
     }
+// Console progress is per process. Never echo values from a saved ledger.
+let completedThisInterval = 0
 function publish(kind, fields = {}) {
   const at = new Date().toISOString()
   const row = { at, kind, pid: process.pid, ...fields }
   appendFileSync(log, JSON.stringify(row) + '\n')
-  console.log(JSON.stringify({ at, kind, batches: state.batches, cases: state.cases }))
+  if (kind === 'batch') completedThisInterval++
+  console.log(JSON.stringify({ at, kind, completedThisInterval }))
   state.updated = at
   state.status = kind
   atomic(summary, JSON.stringify(state, null, 2))
