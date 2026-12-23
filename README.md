@@ -26,7 +26,7 @@ Meet Pip, the night owl who hands you the evidence. Encore checks what happens w
 
 The first repair still duplicated tickets during a release transition. The revised policy preserved both identifiers in all modeled cases. **All 184 decisions were HOLD.** The original releases remain unsafe, the proposed change is unmerged and SonarQube Cloud was unverified during the run.
 
-[Summary](evidence/shift/summary.json) · [Timestamped log](evidence/shift/shift.jsonl) · [Original Kaggle archive](evidence/shift/Encore-proof.zip)
+[Read Pip’s morning report](runs/kaggle-v1/) · [Summary](runs/kaggle-v1/summary.json) · [Timestamped log](runs/kaggle-v1/shift.jsonl) · [Original Kaggle archive](evidence/shift/Encore-proof.zip)
 
 Run `python3 verify-shift.py` with Python 3.9+ and Node 24 from this folder. It compares the published log with the archive and recomputes the case outcomes, timing and totals. This checks internal consistency. The archive is unsigned.
 
