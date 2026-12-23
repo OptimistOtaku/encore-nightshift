@@ -4,7 +4,6 @@ import hashlib
 import json
 from pathlib import Path
 import subprocess
-import tempfile
 import zipfile
 
 root = Path(__file__).resolve().parent
@@ -21,7 +20,7 @@ def timestamp(value):
 def lines(data):
     return list(map(json.loads, data.splitlines()))
 
-with zipfile.ZipFile(archive) as z, tempfile.TemporaryDirectory() as temp:
+with zipfile.ZipFile(archive) as z:
     check(z.testzip() is None, 'CRC mismatch')
     for name in ['summary.json', 'shift.jsonl']:
         check(z.read('runs/phone/' + name) == (folder/name).read_bytes(), name)
@@ -37,14 +36,13 @@ with zipfile.ZipFile(archive) as z, tempfile.TemporaryDirectory() as temp:
         run = 'phone-' + str(1000+i)
         check(batch['kind']=='batch' and batch['run']==run, run)
         prefix = 'runs/' + run + '/'
-        file = Path(temp)/'evidence.json'
-        file.write_bytes(z.read(prefix+'evidence.json'))
-        record = json.loads(file.read_bytes())
+        data = z.read(prefix+'evidence.json')
+        record = json.loads(data)
         events = lines(z.read(prefix+'events.jsonl'))
         check(events==record['events'] and events[0]['at']==batch['first'] and
               events[-1]['at']==batch['last'] and events[-1]['phase']=='finished' and
               record['decision']==batch['decision'] and record['config']['seed']==1000+i, run)
-        subprocess.run(['node',root/'verify.js',file],check=True,stdout=subprocess.DEVNULL)
+        subprocess.run(['node',root/'verify.js','-'],input=data,check=True,stdout=subprocess.DEVNULL)
         times.extend(timestamp(e['at']) for e in events)
         sessions.update(batch['sessions'])
         for row in record['rows']:

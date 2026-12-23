@@ -2,6 +2,7 @@ import { AgentWorkflowRunner, OmegaRuntime, ToolRegistry, defineWorkflow, inputS
 import { readFileSync, mkdirSync } from 'node:fs'
 import { parseArgs } from 'node:util'
 import { join } from 'node:path'
+import { inputFile } from './paths.js'
 import { atomic } from './ledger.js'
 import { inspectCopy, rehearse } from './retirement.js'
 import { policy } from './lab.js'
@@ -11,7 +12,7 @@ const { values } = parseArgs({ options: {
   database: { type: 'string' },
   target: { type: 'string', default: 'B' }
 } })
-const source = JSON.parse(readFileSync(values.audit, 'utf8'))
+const source = JSON.parse(readFileSync(inputFile(values.audit, ['.json']), 'utf8'))
 const policies = { A: policy(source.config.A), B: policy(source.config.B) }
 
 function scenarios() {
@@ -94,7 +95,7 @@ async function drill() {
 
 if (values.database) {
   if (!['A', 'B'].includes(values.target)) throw Error('Target must be A or B')
-  const state = inspectCopy(values.database, policies[values.target])
+  const state = inspectCopy(inputFile(values.database, ['.db', '.sqlite', '.sqlite3']), policies[values.target])
   console.log(JSON.stringify(state))
   if (state.action !== 'CONTINUE') process.exitCode = 2
 } else await drill()

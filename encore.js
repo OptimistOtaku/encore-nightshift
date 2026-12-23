@@ -15,6 +15,7 @@ import { spawnSync } from 'node:child_process'
 import { mkdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { parseArgs } from 'node:util'
+import { runDirectory } from './paths.js'
 import { Ledger, atomic } from './ledger.js'
 import { loadPolicy, experiment, plan } from './lab.js'
 import { sonar, propose } from './review.js'
@@ -34,8 +35,7 @@ const { values: args } = parseArgs({
     status: { type: 'boolean' },
   },
 })
-if (!/^[a-zA-Z0-9_-]{1,70}$/.test(args.run)) throw Error('Invalid run name')
-const dir = join('runs', args.run)
+const dir = runDirectory(args.run)
 const file = (name) => join(dir, name)
 const git = (...argv) => {
   const binary = process.env.ENCORE_GIT || '/usr/bin/git'

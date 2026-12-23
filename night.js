@@ -7,6 +7,7 @@ import {
 } from 'node:fs'
 import { spawnSync } from 'node:child_process'
 import { DatabaseSync } from 'node:sqlite'
+import { runId, runDirectory } from './paths.js'
 import { atomic } from './ledger.js'
 import { parseArgs } from 'node:util'
 import { join } from 'node:path'
@@ -22,7 +23,8 @@ if (!(duration >= 1000 && duration <= 8 * 3600000))
   throw Error('Choose a duration of up to 480 minutes')
 if (!process.env.ENCORE_MODEL)
   throw Error('Set ENCORE_MODEL to a local GGUF file')
-const dir = join('runs', values.name)
+const campaign = runId(values.name)
+const dir = runDirectory(campaign)
 mkdirSync(dir, { recursive: true })
 const lock = new DatabaseSync(join(dir, 'campaign.db'))
 lock.exec('BEGIN EXCLUSIVE')
@@ -44,7 +46,7 @@ function publish(kind, fields = {}) {
   const at = new Date().toISOString()
   const row = { at, kind, pid: process.pid, ...fields }
   appendFileSync(log, JSON.stringify(row) + '\n')
-  console.log(JSON.stringify(row))
+  console.log(JSON.stringify({ at, kind, batches: state.batches, cases: state.cases }))
   state.updated = at
   state.status = kind
   atomic(summary, JSON.stringify(state, null, 2))
@@ -59,7 +61,8 @@ if (state.status !== 'finished') {
     if (space.bavail * space.bsize < 512000000)
       throw Error('Storage reserve reached')
     const seed = 1000 + state.batches
-    const run = values.name + '-' + seed
+    if (!Number.isSafeInteger(seed) || seed < 1000) throw Error('Invalid batch counter')
+    const run = runId(campaign + '-' + seed)
     const args = [
       'encore.js',
       '--ai',
@@ -89,7 +92,7 @@ if (state.status !== 'finished') {
       )
     }
     const evidence = JSON.parse(
-      readFileSync(join('runs', run, 'evidence.json'), 'utf8'),
+      readFileSync(join(runDirectory(run), 'evidence.json'), 'utf8'),
     )
     const { decision, rows, events } = evidence
     state.batches++

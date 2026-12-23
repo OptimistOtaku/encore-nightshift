@@ -1,7 +1,9 @@
 import { readFileSync } from 'node:fs'
 import { strict as assert } from 'node:assert'
+import { inputFile } from './paths.js'
 import { plan } from './lab.js'
-const input = JSON.parse(readFileSync(process.argv[2], 'utf8'))
+const source = process.argv[2] === '-' ? 0 : inputFile(process.argv[2], ['.json'])
+const input = JSON.parse(readFileSync(source, 'utf8'))
 const { rows, events, decision, config } = input
 const required = plan(config.seed)
 if (input.repair?.policy) required.push(...plan(config.seed, true))

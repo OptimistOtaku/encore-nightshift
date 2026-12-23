@@ -2,6 +2,7 @@ import { assemble } from './brand/assemble.js'
 import { join } from 'node:path'
 import { readFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
+import { runDirectory } from './paths.js'
 import { Ledger, atomic } from './ledger.js'
 export function render(store) {
   const data = {
@@ -25,7 +26,7 @@ export function render(store) {
   atomic(join(store.dir, 'report.html'), assemble(template, data))
 }
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const store = new Ledger(join('runs', process.argv[2] ?? 'shift'))
+  const store = new Ledger(runDirectory(process.argv[2] ?? 'shift'))
   try {
     render(store)
   } finally {

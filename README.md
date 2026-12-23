@@ -69,6 +69,10 @@ Encore rehearses a release before you switch workers. It kills a ticketing proce
 
 This is an owned, local sample application. A release is a versioned JSON configuration of the same worker. The included policies are controlled compatibility fixtures. No live customer data or production incident is involved.
 
+## Local inputs
+
+Use a fresh run name starting with a letter or digit. The published folder `kaggle-v1` is reserved. Run folders must be local directories without symbolic links. Keep audit JSON and offline database copies (`.db`, `.sqlite`, `.sqlite3`) within the checkout. To verify an external JSON receipt without copying it, use `node verify.js - < /path/to/evidence.json`. Campaign progress on stdout includes counts only. Full timestamps, handoffs and session references stay in the local evidence log until you choose to share it.
+
 ## Quick start
 
 Use Linux, Node.js 24 and Git. From the root, install the locked dependencies and run the deterministic recovery challenge.
